@@ -1,0 +1,13 @@
+{
+  "files": {
+    "includes": ["**", "!!**/assets", "!!**/build"]
+  },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "formatter": {
+    "indentStyle": "space"
+  }
+}

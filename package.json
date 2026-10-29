@@ -1,0 +1,20 @@
+{
+  "type": "module",
+  "scripts": {
+    "build": "tsx tools/build.ts",
+    "dev": "tsx --watch tools/dev.ts",
+    "fmt": "biome check --fix"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.4",
+    "@hono/node-server": "^2.1.5",
+    "@types/node": "^26.6.6",
+    "esbuild": "^0.28.2",
+    "hono": "^4.13.14",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": false
+  }
+}
