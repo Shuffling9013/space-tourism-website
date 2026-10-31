@@ -3,11 +3,13 @@
   "scripts": {
     "build": "tsx tools/build.ts",
     "dev": "tsx --watch tools/dev.ts",
-    "fmt": "biome check --fix"
+    "fmt": "biome check --fix",
+    "test": "tsx --test"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.4",
     "@hono/node-server": "^2.1.5",
+    "@playwright/test": "^1.64.1",
     "@types/node": "^26.6.6",
     "esbuild": "^0.28.2",
     "hono": "^4.13.14",
