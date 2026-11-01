@@ -1,0 +1,9 @@
+[aria-hidden="true"] {
+  display: none;
+}
+
+[role="tab"] {
+  :focus {
+    border: 0.1em solid blue;
+  }
+}

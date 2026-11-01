@@ -1,11 +1,2 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scrollbar-gutter: stable;
-}
+@import "./css/reset.css" layer(reset);
+@import "./css/base.css" layer(base);

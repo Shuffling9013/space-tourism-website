@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import App from "./app";
 
 const ssr = new Hono();
 
@@ -13,7 +14,9 @@ ssr.get("/", (c) => {
         <link rel="stylesheet" href="/src/index.css" />
         <script type="module" src="/src/index.js"></script>
       </head>
-      <body>App</body>
+      <body>
+        <App />
+      </body>
     </html>,
   );
 });
