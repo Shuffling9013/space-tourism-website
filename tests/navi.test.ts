@@ -1,7 +1,7 @@
 import test from "node:test";
 import { chromium, expect, type Locator, type Page } from "@playwright/test";
 
-test("keyboard navigation", async (t) => {
+test("navigation", async (t) => {
   await using browser = await chromium.launch();
   await using context = await browser.newContext();
 
@@ -85,6 +85,17 @@ test("keyboard navigation", async (t) => {
     await page.keyboard.press("Tab");
     await page.keyboard.press("ArrowRight");
     await page.keyboard.press("Enter");
+
+    await expect(tabs.home).not.toHaveAttribute("aria-selected", "true");
+    await expect(tabs.home).not.toBeFocused();
+    await expect(panels.home).not.toBeVisible();
+    await expect(tabs.dest).toHaveAttribute("aria-selected", "true");
+    await expect(tabs.dest).toBeFocused();
+    await expect(panels.dest).toBeVisible();
+  });
+
+  await t.test("click button to select tabs", async () => {
+    await tabs.dest.click();
 
     await expect(tabs.home).not.toHaveAttribute("aria-selected", "true");
     await expect(tabs.home).not.toBeFocused();

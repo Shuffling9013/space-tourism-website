@@ -1,34 +1,71 @@
-const pages = document.querySelector<HTMLElement>(
-  "[role='tablist'][aria-label='pages']",
-);
+const selectTab = (tabs: HTMLButtonElement[], tab?: HTMLButtonElement) => {
+  if (tab && tabs.includes(tab)) {
+    const selected = tabs.find((tab) => "true" === tab.ariaSelected);
 
-pages?.addEventListener("keydown", (ev) => {
-  const tabs = pages.querySelectorAll("button");
-
-  switch (ev.key) {
-    case "ArrowLeft":
-    case "ArrowRight": {
-      const offset = "ArrowLeft" === ev.key ? -1 : 1;
-      const tabIdx = [...tabs].findIndex((tab) => "true" === tab.ariaSelected);
-      const nextTabIdx = (tabIdx + tabs.length + offset) % tabs.length;
-
-      const tab = tabs[tabIdx];
-      const nextTab = tabs[nextTabIdx];
-
-      tab.ariaSelected = "false";
-      tab.tabIndex = -1;
-      for (const panel of tab.ariaControlsElements ?? []) {
-        panel.ariaHidden = "true";
+    if (selected) {
+      selected.ariaSelected = "false";
+      for (const ele of selected.ariaControlsElements ?? []) {
+        ele.ariaHidden = "true";
       }
+    }
 
-      nextTab.ariaSelected = "true";
-      nextTab.tabIndex = 0;
-      nextTab.focus();
-      for (const panel of nextTab.ariaControlsElements ?? []) {
-        panel.ariaHidden = "false";
-      }
-
-      break;
+    tab.ariaSelected = "true";
+    for (const ele of tab.ariaControlsElements ?? []) {
+      ele.ariaHidden = "false";
     }
   }
+};
+
+const focusTab = (tabs: HTMLButtonElement[], tab?: HTMLButtonElement) => {
+  if (tab && tabs.includes(tab)) {
+    const focused = tabs.find((tab) => document.activeElement === tab);
+    if (focused) {
+      focused.tabIndex = -1;
+    }
+    tab.tabIndex = 0;
+    tab.focus();
+  }
+};
+
+const query = <T extends typeof HTMLElement>(
+  selector: string,
+  Element = HTMLElement as T,
+) => {
+  const ele = document.querySelector(selector);
+  if (ele instanceof Element) {
+    return ele as InstanceType<T>;
+  }
+  throw Error(`Can't find ${Element.name} by "${query}"`);
+};
+
+const pages = query("[role='tablist'][aria-label='pages']");
+const tabs = [...pages.querySelectorAll("button")];
+
+pages.addEventListener("keydown", (ev) => {
+  const focused = tabs.find((tab) => document.activeElement === tab);
+  const focusedRight =
+    focused && tabs[(tabs.length + tabs.indexOf(focused) + 1) % tabs.length];
+  const focusedLeft =
+    focused && tabs[(tabs.length + tabs.indexOf(focused) - 1) % tabs.length];
+
+  switch (ev.key) {
+    case " ":
+    case "Enter":
+      selectTab(tabs, focused);
+      break;
+
+    case "ArrowLeft":
+      focusTab(tabs, focusedLeft);
+      break;
+
+    case "ArrowRight":
+      focusTab(tabs, focusedRight);
+      break;
+  }
 });
+
+for (const tab of tabs) {
+  tab.addEventListener("click", () => {
+    selectTab(tabs, tab);
+  });
+}
