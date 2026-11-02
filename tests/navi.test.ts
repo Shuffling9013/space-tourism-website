@@ -104,4 +104,13 @@ test("navigation", async (t) => {
     await expect(tabs.dest).toBeFocused();
     await expect(panels.dest).toBeVisible();
   });
+
+  await t.test("selected tab remain focus", async () => {
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Shift+Tab");
+
+    await expect(tabs.home).toBeFocused();
+  });
 });

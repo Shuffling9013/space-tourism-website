@@ -18,10 +18,6 @@ const selectTab = (tabs: HTMLButtonElement[], tab?: HTMLButtonElement) => {
 
 const focusTab = (tabs: HTMLButtonElement[], tab?: HTMLButtonElement) => {
   if (tab && tabs.includes(tab)) {
-    const focused = tabs.find((tab) => document.activeElement === tab);
-    if (focused) {
-      focused.tabIndex = -1;
-    }
     tab.tabIndex = 0;
     tab.focus();
   }
@@ -67,5 +63,11 @@ pages.addEventListener("keydown", (ev) => {
 for (const tab of tabs) {
   tab.addEventListener("click", () => {
     selectTab(tabs, tab);
+  });
+
+  tab.addEventListener("blur", () => {
+    if ("true" !== tab.ariaSelected) {
+      tab.tabIndex = -1;
+    }
   });
 }
