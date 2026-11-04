@@ -1,19 +1,21 @@
 import { useId } from "hono/jsx";
 import type { JSX } from "hono/jsx/jsx-runtime";
 
-function useTabs(name: string, routes: Record<string, JSX.Element[]>) {
+const normalize = (path: string) => path.replace(/\s/g, "-");
+
+function useTabs(name: string, routes: [string, JSX.Element[]][]) {
   const id = useId();
 
   const tablist = (
     <div role="tablist" aria-label={name}>
-      {Object.entries(routes).map(([path, elements], routeId) => (
+      {routes.map(([path, elements], routeId) => (
         <button
-          id={`${id}-${path}-tab`}
+          id={`${id}-${normalize(path)}-tab`}
           type="button"
           role="tab"
           aria-controls={Array(elements.length)
             .keys()
-            .map((i) => `${id}-${path}-panel-${i}`)
+            .map((i) => `${id}-${normalize(path)}-panel-${i}`)
             .toArray()
             .join(" ")}
           aria-selected={0 === routeId}
@@ -27,14 +29,14 @@ function useTabs(name: string, routes: Record<string, JSX.Element[]>) {
 
   const panels = [] as JSX.Element[][];
 
-  for (const [routeId, [path, elements]] of Object.entries(routes).entries()) {
+  for (const [routeId, [path, elements]] of routes.entries()) {
     for (const [elementId, element] of elements.entries()) {
       panels[elementId] ??= [];
       panels[elementId].push(
         <section
-          id={`${id}-${path}-panel-${elementId}`}
+          id={`${id}-${normalize(path)}-panel-${elementId}`}
           role="tabpanel"
-          aria-labelledby={`${id}-${path}-tab`}
+          aria-labelledby={`${id}-${normalize(path)}-tab`}
           aria-hidden={0 !== routeId}
         >
           {element}
@@ -80,12 +82,14 @@ function initTabList(tablist: HTMLElement) {
         }
         break;
 
+      case "ArrowDown":
       case "ArrowRight":
         if (focusTab) {
           getTab(tabs.indexOf(focusTab) + 1).focus();
         }
         break;
 
+      case "ArrowUp":
       case "ArrowLeft":
         if (focusTab) {
           getTab(tabs.indexOf(focusTab) - 1).focus();

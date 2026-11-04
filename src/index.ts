@@ -13,6 +13,10 @@ const query = <T extends typeof HTMLElement>(
 
 const pages = query("[role='tablist'][aria-label='pages']");
 const planets = query("[role='tablist'][aria-label='planets']");
+const crews = query("[role='tablist'][aria-label='crews']");
+const techs = query("[role='tablist'][aria-label='technologies']");
 
 initTabList(pages);
 initTabList(planets);
+initTabList(crews);
+initTabList(techs);

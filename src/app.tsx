@@ -5,12 +5,12 @@ import Home from "./pages/home";
 import Technology from "./pages/technology";
 
 function App() {
-  const pages = useTabs("pages", {
-    home: [<Home />],
-    destination: [<Destination />],
-    crew: [<Crew />],
-    technology: [<Technology />],
-  });
+  const pages = useTabs("pages", [
+    ["home", [<Home />]],
+    ["destination", [<Destination />]],
+    ["crew", [<Crew />]],
+    ["technology", [<Technology />]],
+  ]);
 
   return (
     <>
