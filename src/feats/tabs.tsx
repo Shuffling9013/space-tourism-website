@@ -1,41 +1,121 @@
-import { memo, useId } from "hono/jsx";
+import { useId } from "hono/jsx";
 import type { JSX } from "hono/jsx/jsx-runtime";
 
-function useTabList(routes: Record<string, JSX.Element>) {
+function useTabs(name: string, routes: Record<string, JSX.Element[]>) {
   const id = useId();
 
-  const TabList = memo((props: { name: string }) => (
-    <div role="tablist" aria-label={props.name}>
-      {Object.keys(routes).map((path, i) => (
+  const tablist = (
+    <div role="tablist" aria-label={name}>
+      {Object.entries(routes).map(([path, elements], routeId) => (
         <button
           id={`${id}-${path}-tab`}
           type="button"
           role="tab"
-          aria-controls={`${id}-${path}-panel`}
-          aria-expanded={false}
-          aria-selected={0 === i}
-          tabindex={0 === i ? 0 : -1}
+          aria-controls={Array(elements.length)
+            .keys()
+            .map((i) => `${id}-${path}-panel-${i}`)
+            .toArray()
+            .join(" ")}
+          aria-selected={0 === routeId}
+          tabindex={0 === routeId ? 0 : -1}
         >
           {path}
         </button>
       ))}
     </div>
-  ));
-
-  const TabPanel = memo(() =>
-    Object.entries(routes).map(([path, element], i) => (
-      <section
-        id={`${id}-${path}-panel`}
-        role="tabpanel"
-        aria-labelledby={`${id}-${path}-tab`}
-        aria-hidden={0 !== i}
-      >
-        {element}
-      </section>
-    )),
   );
 
-  return { TabList, TabPanel };
+  const panels = [] as JSX.Element[][];
+
+  for (const [routeId, [path, elements]] of Object.entries(routes).entries()) {
+    for (const [elementId, element] of elements.entries()) {
+      panels[elementId] ??= [];
+      panels[elementId].push(
+        <section
+          id={`${id}-${path}-panel-${elementId}`}
+          role="tabpanel"
+          aria-labelledby={`${id}-${path}-tab`}
+          aria-hidden={0 !== routeId}
+        >
+          {element}
+        </section>,
+      );
+    }
+  }
+
+  return { tablist, panels };
 }
 
-export { useTabList };
+function initTabList(tablist: HTMLElement) {
+  const tabs = [...tablist.querySelectorAll("button")];
+
+  const getOpenTab = () => tabs.find((tab) => "true" === tab.ariaSelected);
+  const getFocusTab = () => tabs.find((tab) => document.activeElement === tab);
+
+  const getTab = (idx: number) => {
+    const modIdx = ((idx % tabs.length) + tabs.length) % tabs.length;
+    return tabs[modIdx] as HTMLButtonElement;
+  };
+
+  const selectTab = (tab: HTMLButtonElement, state: boolean) => {
+    tab.tabIndex = state ? 0 : -1;
+    tab.ariaSelected = String(state);
+    for (const el of tab.ariaControlsElements ?? []) {
+      el.ariaHidden = String(!state);
+    }
+  };
+
+  const handleKeyDown = (ev: KeyboardEvent) => {
+    const openTab = getOpenTab();
+    const focusTab = getFocusTab();
+
+    switch (ev.key) {
+      case " ":
+      case "Enter":
+        if (focusTab) {
+          if (openTab) {
+            selectTab(openTab, false);
+          }
+          selectTab(focusTab, true);
+        }
+        break;
+
+      case "ArrowRight":
+        if (focusTab) {
+          getTab(tabs.indexOf(focusTab) + 1).focus();
+        }
+        break;
+
+      case "ArrowLeft":
+        if (focusTab) {
+          getTab(tabs.indexOf(focusTab) - 1).focus();
+        }
+        break;
+    }
+  };
+
+  const handleClick = (ev: MouseEvent) => {
+    if (ev.target instanceof HTMLButtonElement) {
+      const openTab = getOpenTab();
+      if (openTab) {
+        selectTab(openTab, false);
+      }
+      selectTab(ev.target, true);
+      ev.target.focus();
+    }
+  };
+
+  tablist.addEventListener("keydown", handleKeyDown);
+  for (const tab of tabs) {
+    tab.addEventListener("click", handleClick);
+  }
+
+  return () => {
+    tablist.removeEventListener("keydown", handleKeyDown);
+    for (const tab of tabs) {
+      tab.removeEventListener("click", handleClick);
+    }
+  };
+}
+
+export { initTabList, useTabs };

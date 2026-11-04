@@ -1,27 +1,4 @@
-const selectTab = (tabs: HTMLButtonElement[], tab?: HTMLButtonElement) => {
-  if (tab && tabs.includes(tab)) {
-    const selected = tabs.find((tab) => "true" === tab.ariaSelected);
-
-    if (selected) {
-      selected.ariaSelected = "false";
-      for (const ele of selected.ariaControlsElements ?? []) {
-        ele.ariaHidden = "true";
-      }
-    }
-
-    tab.ariaSelected = "true";
-    for (const ele of tab.ariaControlsElements ?? []) {
-      ele.ariaHidden = "false";
-    }
-  }
-};
-
-const focusTab = (tabs: HTMLButtonElement[], tab?: HTMLButtonElement) => {
-  if (tab && tabs.includes(tab)) {
-    tab.tabIndex = 0;
-    tab.focus();
-  }
-};
+import { initTabList } from "./feats/tabs";
 
 const query = <T extends typeof HTMLElement>(
   selector: string,
@@ -35,39 +12,7 @@ const query = <T extends typeof HTMLElement>(
 };
 
 const pages = query("[role='tablist'][aria-label='pages']");
-const tabs = [...pages.querySelectorAll("button")];
+const planets = query("[role='tablist'][aria-label='planets']");
 
-pages.addEventListener("keydown", (ev) => {
-  const focused = tabs.find((tab) => document.activeElement === tab);
-  const focusedRight =
-    focused && tabs[(tabs.length + tabs.indexOf(focused) + 1) % tabs.length];
-  const focusedLeft =
-    focused && tabs[(tabs.length + tabs.indexOf(focused) - 1) % tabs.length];
-
-  switch (ev.key) {
-    case " ":
-    case "Enter":
-      selectTab(tabs, focused);
-      break;
-
-    case "ArrowLeft":
-      focusTab(tabs, focusedLeft);
-      break;
-
-    case "ArrowRight":
-      focusTab(tabs, focusedRight);
-      break;
-  }
-});
-
-for (const tab of tabs) {
-  tab.addEventListener("click", () => {
-    selectTab(tabs, tab);
-  });
-
-  tab.addEventListener("blur", () => {
-    if ("true" !== tab.ariaSelected) {
-      tab.tabIndex = -1;
-    }
-  });
-}
+initTabList(pages);
+initTabList(planets);
