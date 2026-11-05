@@ -22,5 +22,8 @@ await esbuild.build({
     ".png": "copy",
     ".webp": "copy",
   },
+  define: {
+    "import.meta.env": JSON.stringify("prod"),
+  },
 });
-await toSSG(ssr, fs, { dir: "./build" });
+await toSSG(ssr(), fs, { dir: "./build" });

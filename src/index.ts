@@ -1,5 +1,27 @@
 import { initTabList } from "./feats/tabs";
 
+declare global {
+  interface ImportMeta {
+    env: "dev" | "prod";
+  }
+}
+
+if ("dev" === import.meta.env) {
+  const es = new EventSource("/hmr");
+
+  es.addEventListener("paths", (ev) => {
+    const paths = JSON.parse(ev.data) as string[];
+
+    for (const path of paths) {
+      if (path.endsWith(".css")) {
+        const link = query(`link[href*='${path}']`, HTMLLinkElement);
+        const ts = Temporal.Now.instant().epochMilliseconds;
+        link.href = `/${path}?ts=${ts}`;
+      }
+    }
+  });
+}
+
 const query = <T extends typeof HTMLElement>(
   selector: string,
   Element = HTMLElement as T,

@@ -5,6 +5,8 @@ import { join } from "node:path";
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import esbuild from "esbuild";
+import { Hono } from "hono";
+import hmr from "../src/hmr";
 import ssr from "../src/ssr";
 
 const dir = join(tmpdir(), randomUUIDv7());
@@ -13,19 +15,26 @@ const ctx = await esbuild.context({
   bundle: true,
   format: "esm",
   outdir: join(dir, "src"),
+  define: {
+    "import.meta.env": JSON.stringify("dev"),
+  },
 });
 
 await ctx.watch();
 await ctx.rebuild();
 
-ssr.use(serveStatic({ root: dir }));
-ssr.use(serveStatic({ root: "." }));
+const app = new Hono();
 
-const server = serve(ssr);
+app.use(serveStatic({ root: dir }));
+app.use(serveStatic({ root: "." }));
+app.route("/hmr", hmr({ root: dir }));
+app.route("/", ssr());
+
+const server = serve(app);
 const shutdown = async () => {
   server.close();
   await ctx.dispose();
-  await rm(dir, { recursive: true });
+  await rm(dir, { recursive: true, force: true });
 };
 
 process.on("SIGINT", shutdown);
