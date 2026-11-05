@@ -113,4 +113,52 @@ test("navigation", async (t) => {
 
     await expect(tabs.home).toBeFocused();
   });
+
+  await t.test("press enter on the big button at home", async () => {
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+
+    await expect(tabs.dest).toBeFocused();
+    await expect(tabs.dest).toHaveAttribute("aria-selected", "true");
+  });
+
+  await t.test("navigation in destination page", async () => {
+    await tabs.dest.click();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("ArrowRight");
+
+    await expect(page.getByRole("article")).toContainText("Mars");
+
+    await page.keyboard.press("ArrowRight");
+
+    await expect(page.getByRole("article")).toContainText("Europa");
+  });
+
+  await t.test("navigation in crews page", async () => {
+    await tabs.crew.click();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("ArrowRight");
+
+    await expect(page.getByRole("article")).toContainText("Mark Shuttleworth");
+
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowRight");
+
+    await expect(page.getByRole("article")).toContainText("Douglas Hurley");
+  });
+
+  await t.test("navigation in technology page", async () => {
+    await tabs.tech.click();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("ArrowDown");
+
+    await expect(page.getByRole("article")).toContainText("Spaceport");
+
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("ArrowDown");
+
+    await expect(page.getByRole("article")).toContainText("Launch vehicle");
+  });
 });

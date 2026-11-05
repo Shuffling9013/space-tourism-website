@@ -2,6 +2,6 @@
   display: none;
 }
 
-[role="tab"]:focus {
+button:focus {
   outline: 0.1em solid blue;
 }

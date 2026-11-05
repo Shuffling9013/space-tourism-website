@@ -48,10 +48,10 @@ function useTabs(name: string, routes: [string, JSX.Element[]][]) {
   return { tablist, panels };
 }
 
-function initTabList(tablist: HTMLElement) {
+function initTabList(tablist: HTMLElement, opts?: { autoselect?: boolean }) {
   const tabs = [...tablist.querySelectorAll("button")];
 
-  const getOpenTab = () => tabs.find((tab) => "true" === tab.ariaSelected);
+  const getActivatedTab = () => tabs.find((tab) => "true" === tab.ariaSelected);
   const getFocusTab = () => tabs.find((tab) => document.activeElement === tab);
 
   const getTab = (idx: number) => {
@@ -59,7 +59,7 @@ function initTabList(tablist: HTMLElement) {
     return tabs[modIdx] as HTMLButtonElement;
   };
 
-  const selectTab = (tab: HTMLButtonElement, state: boolean) => {
+  const activateTab = (tab: HTMLButtonElement, state: boolean) => {
     tab.tabIndex = state ? 0 : -1;
     tab.ariaSelected = String(state);
     for (const el of tab.ariaControlsElements ?? []) {
@@ -67,32 +67,46 @@ function initTabList(tablist: HTMLElement) {
     }
   };
 
+  const deactivatePrevTab = () => {
+    const tab = getActivatedTab();
+    if (tab) {
+      activateTab(tab, false);
+    }
+  };
+
   const handleKeyDown = (ev: KeyboardEvent) => {
-    const openTab = getOpenTab();
     const focusTab = getFocusTab();
 
     switch (ev.key) {
       case " ":
       case "Enter":
         if (focusTab) {
-          if (openTab) {
-            selectTab(openTab, false);
-          }
-          selectTab(focusTab, true);
+          deactivatePrevTab();
+          activateTab(focusTab, true);
         }
         break;
 
       case "ArrowDown":
       case "ArrowRight":
         if (focusTab) {
-          getTab(tabs.indexOf(focusTab) + 1).focus();
+          const tab = getTab(tabs.indexOf(focusTab) + 1);
+          tab.focus();
+          if (opts?.autoselect) {
+            deactivatePrevTab();
+            activateTab(tab, true);
+          }
         }
         break;
 
       case "ArrowUp":
       case "ArrowLeft":
         if (focusTab) {
-          getTab(tabs.indexOf(focusTab) - 1).focus();
+          const tab = getTab(tabs.indexOf(focusTab) - 1);
+          tab.focus();
+          if (opts?.autoselect) {
+            deactivatePrevTab();
+            activateTab(tab, true);
+          }
         }
         break;
     }
@@ -100,11 +114,11 @@ function initTabList(tablist: HTMLElement) {
 
   const handleClick = (ev: MouseEvent) => {
     if (ev.target instanceof HTMLButtonElement) {
-      const openTab = getOpenTab();
-      if (openTab) {
-        selectTab(openTab, false);
+      const activatedTab = getActivatedTab();
+      if (activatedTab) {
+        activateTab(activatedTab, false);
       }
-      selectTab(ev.target, true);
+      activateTab(ev.target, true);
       ev.target.focus();
     }
   };
