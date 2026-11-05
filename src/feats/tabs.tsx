@@ -3,19 +3,19 @@ import type { JSX } from "hono/jsx/jsx-runtime";
 
 const normalize = (path: string) => path.replace(/\s/g, "-");
 
-function useTabs(name: string, routes: [string, JSX.Element[]][]) {
+function useTabs(name: string, routes: [string, ...JSX.Element[]][]) {
   const id = useId();
 
   const tablist = (
     <div role="tablist" aria-label={name}>
-      {routes.map(([path, elements], routeId) => (
+      {routes.map(([path, ...elements], routeId) => (
         <button
-          id={`${id}-${normalize(path)}-tab`}
+          id={`${id}-${normalize(path)}`}
           type="button"
           role="tab"
           aria-controls={Array(elements.length)
             .keys()
-            .map((i) => `${id}-${normalize(path)}-panel-${i}`)
+            .map((i) => `${id}-${normalize(path)}-${i}`)
             .toArray()
             .join(" ")}
           aria-selected={0 === routeId}
@@ -29,14 +29,14 @@ function useTabs(name: string, routes: [string, JSX.Element[]][]) {
 
   const panels = [] as JSX.Element[][];
 
-  for (const [routeId, [path, elements]] of routes.entries()) {
+  for (const [routeId, [path, ...elements]] of routes.entries()) {
     for (const [elementId, element] of elements.entries()) {
       panels[elementId] ??= [];
       panels[elementId].push(
         <section
-          id={`${id}-${normalize(path)}-panel-${elementId}`}
+          id={`${id}-${normalize(path)}-${elementId}`}
           role="tabpanel"
-          aria-labelledby={`${id}-${normalize(path)}-tab`}
+          aria-labelledby={`${id}-${normalize(path)}`}
           aria-hidden={0 !== routeId}
         >
           {element}
@@ -67,47 +67,44 @@ function initTabList(tablist: HTMLElement, opts?: { autoselect?: boolean }) {
     }
   };
 
-  const deactivatePrevTab = () => {
-    const tab = getActivatedTab();
-    if (tab) {
-      activateTab(tab, false);
+  const activateFocusTab = () => {
+    const focusTab = getFocusTab();
+
+    if (focusTab) {
+      const activatedTab = getActivatedTab();
+      if (activatedTab) {
+        activateTab(activatedTab, false);
+      }
+      activateTab(focusTab, true);
+    }
+  };
+
+  const moveFocus = (offset: number) => {
+    const focusTab = getFocusTab();
+
+    if (focusTab) {
+      getTab(tabs.indexOf(focusTab) + offset).focus();
+      if (opts?.autoselect) {
+        activateFocusTab();
+      }
     }
   };
 
   const handleKeyDown = (ev: KeyboardEvent) => {
-    const focusTab = getFocusTab();
-
     switch (ev.key) {
       case " ":
       case "Enter":
-        if (focusTab) {
-          deactivatePrevTab();
-          activateTab(focusTab, true);
-        }
+        activateFocusTab();
         break;
 
       case "ArrowDown":
       case "ArrowRight":
-        if (focusTab) {
-          const tab = getTab(tabs.indexOf(focusTab) + 1);
-          tab.focus();
-          if (opts?.autoselect) {
-            deactivatePrevTab();
-            activateTab(tab, true);
-          }
-        }
+        moveFocus(1);
         break;
 
       case "ArrowUp":
       case "ArrowLeft":
-        if (focusTab) {
-          const tab = getTab(tabs.indexOf(focusTab) - 1);
-          tab.focus();
-          if (opts?.autoselect) {
-            deactivatePrevTab();
-            activateTab(tab, true);
-          }
-        }
+        moveFocus(-1);
         break;
     }
   };

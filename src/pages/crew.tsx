@@ -8,17 +8,17 @@ function Crew() {
     "crews",
     data.crew.map((crew) => [
       crew.name,
-      [
-        <article>
-          <h2>
-            {crew.name} <strong>{crew.role}</strong>
-          </h2>
-          <p>{crew.bio}</p>
-        </article>,
-        <picture>
-          <img src={crew.images.webp} alt={crew.name} />
-        </picture>,
-      ],
+
+      <article>
+        <h2>
+          {crew.name} <strong>{crew.role}</strong>
+        </h2>
+        <p>{crew.bio}</p>
+      </article>,
+
+      <picture>
+        <img src={crew.images.webp} alt={crew.name} />
+      </picture>,
     ]),
   );
 

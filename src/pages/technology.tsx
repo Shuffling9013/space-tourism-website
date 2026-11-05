@@ -8,21 +8,21 @@ function Technology() {
     "technologies",
     data.technology.map((tech, i) => [
       String(i + 1),
-      [
-        <picture>
-          <source
-            srcset={tech.images.landscape}
-            media="(orientation: landscape)"
-          />
-          <img src={tech.images.portrait} alt={tech.name} />
-        </picture>,
-        <article>
-          <h2>
-            The terminology...<strong>{tech.name}</strong>
-          </h2>
-          <p>{tech.description}</p>
-        </article>,
-      ],
+
+      <picture>
+        <source
+          srcset={tech.images.landscape}
+          media="(orientation: landscape)"
+        />
+        <img src={tech.images.portrait} alt={tech.name} />
+      </picture>,
+
+      <article>
+        <h2>
+          The terminology...<strong>{tech.name}</strong>
+        </h2>
+        <p>{tech.description}</p>
+      </article>,
     ]),
   );
 

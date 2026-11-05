@@ -6,10 +6,10 @@ import Technology from "./pages/technology";
 
 function App() {
   const pages = useTabs("pages", [
-    ["home", [<Home />]],
-    ["destination", [<Destination />]],
-    ["crew", [<Crew />]],
-    ["technology", [<Technology />]],
+    ["home", <Home />],
+    ["destination", <Destination />],
+    ["crew", <Crew />],
+    ["technology", <Technology />],
   ]);
 
   return (

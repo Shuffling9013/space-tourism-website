@@ -8,21 +8,21 @@ function Destination() {
     "planets",
     data.destinations.map((i) => [
       i.name,
-      [
-        <img src={i.images.webp} alt={i.name} />,
-        <article>
-          <h2>{i.name}</h2>
-          <p>{i.description}</p>
-          <footer>
-            <div>
-              Avg. Distance <strong>{i.distance}</strong>
-            </div>
-            <div>
-              Est. Travel Time <strong>{i.travel}</strong>
-            </div>
-          </footer>
-        </article>,
-      ],
+
+      <img src={i.images.webp} alt={i.name} />,
+
+      <article>
+        <h2>{i.name}</h2>
+        <p>{i.description}</p>
+        <footer>
+          <div>
+            Avg. Distance <strong>{i.distance}</strong>
+          </div>
+          <div>
+            Est. Travel Time <strong>{i.travel}</strong>
+          </div>
+        </footer>
+      </article>,
     ]),
   );
 
