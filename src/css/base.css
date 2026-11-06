@@ -1,3 +1,69 @@
+:root {
+  --blue-900: hsl(230deg 35% 7%);
+  --blue-300: hsl(231deg 77% 90%);
+  --white: hsl(0deg 0% 100%);
+
+  --rf: clamp(0, (100vw - 375px) / (1440px - 375px), 1);
+
+  --font-size: calc(14px + 4px * var(--rf));
+  --line-height: calc(1.2 + 0.1 * round(down, 3 * var(--rf)));
+  --font-family: sans-serif;
+}
+
+body {
+  --background-image: url("/assets/images/home/background-home-mobile.jpg");
+
+  @media (756px <= width) {
+    --background-image: url("/assets/images/home/background-home-tablet.jpg");
+  }
+
+  @media (1024px <= width) {
+    --background-image: url("/assets/images/home/background-home-desktop.jpg");
+  }
+
+  &:has([aria-hidden="false"] > [aria-labelledby="destination-heading"]) {
+    --background-image: url("/assets/images/destination/background-destination-mobile.jpg");
+
+    @media (756px <= width) {
+      --background-image: url("/assets/images/destination/background-destination-tablet.jpg");
+    }
+
+    @media (1024px <= width) {
+      --background-image: url("/assets/images/destination/background-destination-desktop.jpg");
+    }
+  }
+
+  &:has([aria-hidden="false"] > [aria-labelledby="crew-heading"]) {
+    --background-image: url("/assets/images/crew/background-crew-mobile.jpg");
+
+    @media (756px <= width) {
+      --background-image: url("/assets/images/crew/background-crew-tablet.jpg");
+    }
+
+    @media (1024px <= width) {
+      --background-image: url("/assets/images/crew/background-crew-desktop.jpg");
+    }
+  }
+
+  &:has([aria-hidden="false"] > [aria-labelledby="technology-heading"]) {
+    --background-image: url("/assets/images/technology/background-technology-mobile.jpg");
+
+    @media (756px <= width) {
+      --background-image: url("/assets/images/technology/background-technology-tablet.jpg");
+    }
+
+    @media (1024px <= width) {
+      --background-image: url("/assets/images/technology/background-technology-desktop.jpg");
+    }
+  }
+
+  background: center / cover no-repeat var(--background-image);
+  color: var(--white);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  font-family: var(--font-family);
+}
+
 [aria-hidden="true"] {
   display: none;
 }
