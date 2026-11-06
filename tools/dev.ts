@@ -18,7 +18,7 @@ const ctx = await esbuild.context({
   define: {
     "import.meta.hmr": "true",
   },
-  external: ["*.jpg", "*.png", "*.webp", "*.svg"],
+  external: ["*.jpg", "*.png", "*.webp", "*.svg", "*.woff2"],
 });
 
 await ctx.watch();

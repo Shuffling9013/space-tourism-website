@@ -21,6 +21,7 @@ await esbuild.build({
     ".svg": "copy",
     ".png": "copy",
     ".webp": "copy",
+    ".woff2": "copy",
   },
   define: {
     "import.meta.hmr": "false",

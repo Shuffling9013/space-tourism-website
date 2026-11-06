@@ -15,7 +15,7 @@ function App() {
   return (
     <>
       <header>
-        <img src="/assets/images/shared/logo.svg" alt="logo" />
+        <img src="/assets/shared/logo.svg" alt="logo" />
         {pages.tablist}
       </header>
       <main>{pages.panels}</main>

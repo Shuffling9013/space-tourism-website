@@ -9,7 +9,7 @@ const Layout = (props: PropsWithChildren) => (
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>Space Tourism Website</title>
-      <link rel="icon" href="/assets/images/favicon-32x32.png" />
+      <link rel="icon" href="/assets/favicon-32x32.png" />
       <link rel="stylesheet" href="/src/index.css" />
       <script type="module" src="/src/index.js"></script>
     </head>
