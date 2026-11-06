@@ -1,9 +1,7 @@
-import { useId } from "hono/jsx";
 import data from "../data.json";
 import { useTabs } from "../feats/tabs";
 
 function Crew() {
-  const id = useId();
   const crews = useTabs(
     "crews",
     data.crew.map((crew) => [
@@ -24,8 +22,8 @@ function Crew() {
 
   return (
     <>
-      <h1 id={id}>02 Meet your crew</h1>
-      <section aria-labelledby={id}>
+      <h1 id="crew-heading">02 Meet your crew</h1>
+      <section aria-labelledby="crew-heading">
         {crews.panels[0]}
         {crews.tablist}
         {crews.panels[1]}

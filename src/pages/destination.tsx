@@ -1,9 +1,7 @@
-import { useId } from "hono/jsx";
 import data from "../data.json";
 import { useTabs } from "../feats/tabs";
 
 function Destination() {
-  const id = useId();
   const planets = useTabs(
     "planets",
     data.destinations.map((i) => [
@@ -28,8 +26,8 @@ function Destination() {
 
   return (
     <>
-      <h1 id={id}>01 Pick your destination</h1>
-      <section aria-labelledby={id}>
+      <h1 id="destination-heading">01 Pick your destination</h1>
+      <section aria-labelledby="destination-heading">
         {planets.panels[0]}
         {planets.tablist}
         {planets.panels[1]}

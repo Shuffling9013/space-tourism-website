@@ -1,9 +1,7 @@
-import { useId } from "hono/jsx";
 import data from "../data.json";
 import { useTabs } from "../feats/tabs";
 
 function Technology() {
-  const id = useId();
   const techs = useTabs(
     "technologies",
     data.technology.map((tech, i) => [
@@ -28,8 +26,8 @@ function Technology() {
 
   return (
     <>
-      <h1 id={id}>03</h1>
-      <section aria-labelledby={id}>
+      <h1 id="technology-heading">03 Space launch 101</h1>
+      <section aria-labelledby="technology-heading">
         {techs.panels[0]}
         {techs.tablist}
         {techs.panels[1]}

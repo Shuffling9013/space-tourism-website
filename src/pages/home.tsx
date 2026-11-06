@@ -1,7 +1,7 @@
 function Home() {
   return (
-    <>
-      <h1>
+    <section aria-labelledby="home-heading">
+      <h1 id="home-heading">
         So, you want to travel to <strong>space</strong>
       </h1>
       <p>
@@ -11,7 +11,7 @@ function Home() {
         experience!
       </p>
       <button type="button">Explore</button>
-    </>
+    </section>
   );
 }
 

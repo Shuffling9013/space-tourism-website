@@ -14,7 +14,10 @@ function App() {
 
   return (
     <>
-      <header>{pages.tablist}</header>
+      <header>
+        <img src="/assets/images/shared/logo.svg" alt="logo" />
+        {pages.tablist}
+      </header>
       <main>{pages.panels}</main>
     </>
   );

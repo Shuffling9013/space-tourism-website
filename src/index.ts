@@ -2,11 +2,11 @@ import { initTabList } from "./feats/tabs";
 
 declare global {
   interface ImportMeta {
-    env: "dev" | "prod";
+    hmr?: boolean;
   }
 }
 
-if ("dev" === import.meta.env) {
+if (import.meta.hmr) {
   const es = new EventSource("/hmr");
 
   es.addEventListener("paths", (ev) => {

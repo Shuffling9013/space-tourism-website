@@ -23,7 +23,7 @@ await esbuild.build({
     ".webp": "copy",
   },
   define: {
-    "import.meta.env": JSON.stringify("prod"),
+    "import.meta.hmr": "false",
   },
 });
 await toSSG(ssr(), fs, { dir: "./build" });

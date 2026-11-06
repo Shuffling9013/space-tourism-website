@@ -1,8 +1,6 @@
 import { useId } from "hono/jsx";
 import type { JSX } from "hono/jsx/jsx-runtime";
 
-const normalize = (path: string) => path.replace(/\s/g, "-");
-
 function useTabs(name: string, routes: [string, ...JSX.Element[]][]) {
   const id = useId();
 
@@ -10,12 +8,12 @@ function useTabs(name: string, routes: [string, ...JSX.Element[]][]) {
     <div role="tablist" aria-label={name}>
       {routes.map(([path, ...elements], routeId) => (
         <button
-          id={`${id}-${normalize(path)}`}
+          id={`${id}-${routeId}`}
           type="button"
           role="tab"
           aria-controls={Array(elements.length)
             .keys()
-            .map((i) => `${id}-${normalize(path)}-${i}`)
+            .map((i) => `${id}-${routeId}-${i}`)
             .toArray()
             .join(" ")}
           aria-selected={0 === routeId}
@@ -29,14 +27,14 @@ function useTabs(name: string, routes: [string, ...JSX.Element[]][]) {
 
   const panels = [] as JSX.Element[][];
 
-  for (const [routeId, [path, ...elements]] of routes.entries()) {
+  for (const [routeId, [_, ...elements]] of routes.entries()) {
     for (const [elementId, element] of elements.entries()) {
       panels[elementId] ??= [];
       panels[elementId].push(
         <section
-          id={`${id}-${normalize(path)}-${elementId}`}
+          id={`${id}-${routeId}-${elementId}`}
           role="tabpanel"
-          aria-labelledby={`${id}-${normalize(path)}`}
+          aria-labelledby={`${id}-${routeId}`}
           aria-hidden={0 !== routeId}
         >
           {element}
@@ -99,11 +97,13 @@ function initTabList(tablist: HTMLElement, opts?: { autoselect?: boolean }) {
 
       case "ArrowDown":
       case "ArrowRight":
+        ev.preventDefault();
         moveFocus(1);
         break;
 
       case "ArrowUp":
       case "ArrowLeft":
+        ev.preventDefault();
         moveFocus(-1);
         break;
     }

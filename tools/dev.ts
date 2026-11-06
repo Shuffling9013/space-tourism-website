@@ -16,8 +16,9 @@ const ctx = await esbuild.context({
   format: "esm",
   outdir: join(dir, "src"),
   define: {
-    "import.meta.env": JSON.stringify("dev"),
+    "import.meta.hmr": "true",
   },
+  external: ["*.jpg", "*.png", "*.webp", "*.svg"],
 });
 
 await ctx.watch();
