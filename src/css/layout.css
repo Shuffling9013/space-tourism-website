@@ -5,8 +5,48 @@ body {
 
 header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+
+  picture {
+    flex: 1;
+
+    img {
+      anchor-name: --logo-anchor;
+      padding-inline: var(--space-600);
+    }
+  }
+
+  nav {
+    anchor-name: --nav-anchor;
+    padding-inline: var(--space-800) var(--space-600);
+
+    [role="tablist"] {
+      display: flex;
+      gap: var(--space-600);
+
+      button {
+        block-size: var(--space-800);
+      }
+    }
+  }
+
+  &::after {
+    content: "";
+    position: fixed;
+    position-anchor: --logo-anchor;
+    position-area: right;
+    block-size: var(--space-25);
+    inline-size: calc(
+      100% +
+      var(--space-200) -
+      anchor-size(--nav-anchor inline)
+    );
+    background-color: hsla(from var(--blue-300) h s l / 0.25);
+  }
+
+  @media (1024px <= width) {
+    padding-block-start: var(--space-500);
+  }
 }
 
 main {

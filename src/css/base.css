@@ -23,6 +23,15 @@
     format("woff2");
 }
 
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/shared/barlow-condensed-v13-latin-700.woff2")
+    format("woff2");
+}
+
 :root {
   --blue-900: hsl(230deg 35% 7%);
   --blue-300: hsl(231deg 77% 90%);
@@ -104,16 +113,46 @@ body {
     }
   }
 
+  font-weight: 400;
   font-size: var(--font-size);
   font-family: var(--font-family);
-  background: center / cover no-repeat var(--background-image);
   color: var(--white);
+  background: center / cover no-repeat var(--background-image);
 }
 
 [aria-hidden="true"] {
   display: none;
 }
 
-button:focus {
-  outline: 0.1em solid blue;
+nav {
+  font: var(--font-8);
+  background-color: hsla(from var(--white) h s l / 0.05);
+  backdrop-filter: blur(var(--space-1000));
+
+  [role="tablist"] {
+    counter-reset: navi-count -1;
+
+    [role="tab"] {
+      counter-increment: navi-count;
+      text-transform: uppercase;
+      color: var(--blue-300);
+      box-shadow: inset 0 calc(-1 * var(--space-25)) var(--shadow-color);
+
+      &:hover,
+      &:focus {
+        --shadow-color: hsla(from var(--white) h s l / 0.5);
+        color: var(--white);
+      }
+
+      &[aria-selected="true"] {
+        --shadow-color: var(--white);
+        color: var(--white);
+      }
+
+      &::before {
+        content: counter(navi-count, decimal-leading-zero) " ";
+        font-weight: 700;
+      }
+    }
+  }
 }
