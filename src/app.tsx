@@ -1,8 +1,8 @@
-import { useTabs } from "./feats/tabs";
-import Crew from "./pages/crew";
-import Destination from "./pages/destination";
-import Home from "./pages/home";
-import Technology from "./pages/technology";
+import { useTabs } from "./feats/tabs.tsx";
+import Crew from "./pages/crew.tsx";
+import Destination from "./pages/destination.tsx";
+import Home from "./pages/home.tsx";
+import Technology from "./pages/technology.tsx";
 
 function App() {
   const pages = useTabs("pages", [

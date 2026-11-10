@@ -1,12 +1,14 @@
 {
   "compilerOptions": {
+    "noEmit": true,
     "target": "esnext",
-    "module": "esnext",
+    "module": "nodenext",
     "types": ["node"],
     "jsx": "react-jsx",
     "jsxImportSource": "hono/jsx",
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,
+    "rewriteRelativeImportExtensions": true,
     "noPropertyAccessFromIndexSignature": true,
     "noUncheckedIndexedAccess": true
   }

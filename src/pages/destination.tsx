@@ -1,5 +1,5 @@
-import data from "../data.json";
-import { useTabs } from "../feats/tabs";
+import data from "../data.json" with { type: "json" };
+import { useTabs } from "../feats/tabs.tsx";
 
 function Destination() {
   const planets = useTabs(

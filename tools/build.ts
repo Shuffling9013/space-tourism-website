@@ -1,12 +1,27 @@
 import fs from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import esbuild from "esbuild";
 import { toSSG } from "hono/ssg";
-import ssr from "../src/ssr";
+
+const ssrPath = join(tmpdir(), "ssr.js");
+
+await esbuild.build({
+  entryPoints: ["./src/ssr.tsx"],
+  outfile: ssrPath,
+  platform: "node",
+  format: "esm",
+  bundle: true,
+  external: ["*.jpg", "*.svg", "*.png", "*.webp", "*.woff2"],
+  jsx: "automatic",
+  jsxImportSource: "hono/jsx",
+});
 
 await esbuild.build({
   entryPoints: [
     "./src/index.ts",
     "./src/index.css",
+    "./assets/**/*.woff2",
     "./assets/**/*.jpg",
     "./assets/**/*.svg",
     "./assets/**/*.png",
@@ -27,4 +42,6 @@ await esbuild.build({
     "import.meta.hmr": "false",
   },
 });
-await toSSG(ssr(), fs, { dir: "./build" });
+
+const ssr = (await import(ssrPath)) as typeof import("../src/ssr.tsx");
+await toSSG(ssr.default(), fs, { dir: "./build" });

@@ -1,4 +1,4 @@
-import { initTabList } from "./feats/tabs";
+import { initTabList } from "./feats/tabs.tsx";
 
 declare global {
   interface ImportMeta {

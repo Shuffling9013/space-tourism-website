@@ -3,7 +3,8 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/assets/shared/bellefair-v15-latin-regular.woff2") format("woff2");
+  src: url("../../assets/shared/bellefair-v15-latin-regular.woff2")
+    format("woff2");
 }
 
 @font-face {
@@ -11,7 +12,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/assets/shared/barlow-v13-latin-regular.woff2") format("woff2");
+  src: url("../../assets/shared/barlow-v13-latin-regular.woff2") format("woff2");
 }
 
 @font-face {
@@ -19,7 +20,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/assets/shared/barlow-condensed-v13-latin-regular.woff2")
+  src: url("../../assets/shared/barlow-condensed-v13-latin-regular.woff2")
     format("woff2");
 }
 
@@ -28,7 +29,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/assets/shared/barlow-condensed-v13-latin-700.woff2")
+  src: url("../../assets/shared/barlow-condensed-v13-latin-700.woff2")
     format("woff2");
 }
 
@@ -67,49 +68,49 @@
 }
 
 body {
-  --background-image: url("/assets/home/background-home-mobile.jpg");
+  --background-image: url("../../assets/home/background-home-mobile.jpg");
 
   @media (756px <= width) {
-    --background-image: url("/assets/home/background-home-tablet.jpg");
+    --background-image: url("../../assets/home/background-home-tablet.jpg");
   }
 
   @media (1024px <= width) {
-    --background-image: url("/assets/home/background-home-desktop.jpg");
+    --background-image: url("../../assets/home/background-home-desktop.jpg");
   }
 
   &:has([aria-hidden="false"] > [aria-labelledby="destination-heading"]) {
-    --background-image: url("/assets/destination/background-destination-mobile.jpg");
+    --background-image: url("../../assets/destination/background-destination-mobile.jpg");
 
     @media (756px <= width) {
-      --background-image: url("/assets/destination/background-destination-tablet.jpg");
+      --background-image: url("../../assets/destination/background-destination-tablet.jpg");
     }
 
     @media (1024px <= width) {
-      --background-image: url("/assets/destination/background-destination-desktop.jpg");
+      --background-image: url("../../assets/destination/background-destination-desktop.jpg");
     }
   }
 
   &:has([aria-hidden="false"] > [aria-labelledby="crew-heading"]) {
-    --background-image: url("/assets/crew/background-crew-mobile.jpg");
+    --background-image: url("../../assets/crew/background-crew-mobile.jpg");
 
     @media (756px <= width) {
-      --background-image: url("/assets/crew/background-crew-tablet.jpg");
+      --background-image: url("../../assets/crew/background-crew-tablet.jpg");
     }
 
     @media (1024px <= width) {
-      --background-image: url("/assets/crew/background-crew-desktop.jpg");
+      --background-image: url("../../assets/crew/background-crew-desktop.jpg");
     }
   }
 
   &:has([aria-hidden="false"] > [aria-labelledby="technology-heading"]) {
-    --background-image: url("/assets/technology/background-technology-mobile.jpg");
+    --background-image: url("../../assets/technology/background-technology-mobile.jpg");
 
     @media (756px <= width) {
-      --background-image: url("/assets/technology/background-technology-tablet.jpg");
+      --background-image: url("../../assets/technology/background-technology-tablet.jpg");
     }
 
     @media (1024px <= width) {
-      --background-image: url("/assets/technology/background-technology-desktop.jpg");
+      --background-image: url("../../assets/technology/background-technology-desktop.jpg");
     }
   }
 

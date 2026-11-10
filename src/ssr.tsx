@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import type { PropsWithChildren } from "hono/jsx";
 import { jsxRenderer } from "hono/jsx-renderer";
-import App from "./app";
+import App from "./app.tsx";
 
 const Layout = (props: PropsWithChildren) => (
   <html lang="en">
