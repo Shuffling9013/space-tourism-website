@@ -52,15 +52,15 @@
   --space-50: 0.25rem;
   --space-25: 0.125rem;
 
-  --font-1: 400 9rem / 1.719 "Bellefair", serif;
-  --font-2: 400 6.25rem / 1.146 "Bellefair", serif;
-  --font-3: 400 3.5rem / 0.642 "Bellefair", serif;
-  --font-4: 400 2rem / 0.367 "Bellefair", serif;
-  --font-5: 400 1.75rem / 0.336 "Barlow Condensed", sans-serif;
-  --font-6: 400 1.75rem / 0.321 "Bellefair", serif;
-  --font-7: 400 0.875rem / 0.168 "Barlow Condensed", sans-serif;
-  --font-8: 400 1rem / 0.192 "Barlow Condensed", sans-serif;
-  --font-9: 400 1.125rem / 1.8 "Barlow", sans-serif;
+  --font-1: 9rem "Bellefair", serif;
+  --font-2: 6.25rem "Bellefair", serif;
+  --font-3: 3.5rem "Bellefair", serif;
+  --font-4: 2rem "Bellefair", serif;
+  --font-5: 1.75rem "Barlow Condensed", sans-serif;
+  --font-6: 1.75rem "Bellefair", serif;
+  --font-7: 0.875rem "Barlow Condensed", sans-serif;
+  --font-8: 1rem "Barlow Condensed", sans-serif;
+  --font-9: 1.125rem / 1.8 "Barlow", sans-serif;
 
   --rf: clamp(0, (100vw - 375px) / (1440px - 375px), 1);
   --font-size: calc(14px + 4px * var(--rf));
