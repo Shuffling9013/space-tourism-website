@@ -18,6 +18,7 @@ function App() {
         <picture>
           <img src="/assets/shared/logo.svg" alt="logo" />
         </picture>
+        <hr />
         <nav>{pages.tablist}</nav>
       </header>
       <main>{pages.panels}</main>

@@ -12,6 +12,7 @@ function Destination() {
       <article>
         <h2>{i.name}</h2>
         <p>{i.description}</p>
+        <hr />
         <footer>
           <div>
             Avg. Distance <strong>{i.distance}</strong>
@@ -26,7 +27,7 @@ function Destination() {
 
   return (
     <>
-      <h1 id="destination-heading">01 Pick your destination</h1>
+      <h1 id="destination-heading">Pick your destination</h1>
       <section aria-labelledby="destination-heading">
         {planets.panels[0]}
         {planets.tablist}
