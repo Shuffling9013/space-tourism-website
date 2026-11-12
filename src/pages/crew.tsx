@@ -21,14 +21,14 @@ function Crew() {
   );
 
   return (
-    <>
-      <h1 id="crew-heading">02 Meet your crew</h1>
-      <section aria-labelledby="crew-heading">
-        {crews.panels[0]}
-        {crews.tablist}
-        {crews.panels[1]}
-      </section>
-    </>
+    <section aria-labelledby="crew-heading">
+      <h1 id="crew-heading">
+        <mark>02</mark> Meet your crew
+      </h1>
+      {crews.panels[0]}
+      {crews.tablist}
+      {crews.panels[1]}
+    </section>
   );
 }
 

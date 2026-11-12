@@ -25,14 +25,14 @@ function Technology() {
   );
 
   return (
-    <>
-      <h1 id="technology-heading">03 Space launch 101</h1>
-      <section aria-labelledby="technology-heading">
-        {techs.panels[0]}
-        {techs.tablist}
-        {techs.panels[1]}
-      </section>
-    </>
+    <section aria-labelledby="technology-heading">
+      <h1 id="technology-heading">
+        <mark>03</mark> Space launch 101
+      </h1>
+      {techs.panels[0]}
+      {techs.tablist}
+      {techs.panels[1]}
+    </section>
   );
 }
 

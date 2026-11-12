@@ -1,3 +1,6 @@
 @import "./css/reset.css" layer(reset);
 @import "./css/base.css" layer(base);
+@import "./css/common.css" layer(common);
 @import "./css/layout.css" layer(layout);
+@import "./css/pages/home.css" layer(home);
+@import "./css/pages/destination.css" layer(destination);
