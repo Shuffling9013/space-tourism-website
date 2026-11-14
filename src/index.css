@@ -4,3 +4,4 @@
 @import "./css/layout.css" layer(layout);
 @import "./css/pages/home.css" layer(home);
 @import "./css/pages/destination.css" layer(destination);
+@import "./css/pages/crew.css" layer(crew);

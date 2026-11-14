@@ -4,15 +4,9 @@ article:has(h1) {
   align-items: center;
   gap: var(--space-300);
 
-  h1 {
-    font: var(--font-5);
-    letter-spacing: var(--space-50);
-
-    strong {
-      display: block;
-      margin-block-start: var(--space-300);
-      font: var(--font-1);
-    }
+  strong {
+    margin-block-start: var(--space-300);
+    font: var(--font-1);
   }
 
   p {

@@ -1,0 +1,47 @@
+section[aria-labelledby="crew-heading"] {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 1fr 1fr;
+
+  h1 {
+    grid-column: span 2;
+  }
+
+  [role="tabpanel"]:has(article) {
+    grid-area: 2 / 1;
+    place-self: center start;
+  }
+
+  [role="tablist"] {
+    grid-row: 3;
+    padding-block-end: var(--space-600);
+  }
+
+  [role="tabpanel"]:has(picture) {
+    grid-area: 2 / 2 / span 2;
+  }
+
+  h2 {
+    font: var(--font-4);
+    color: hsla(from var(--white) h s l / 0.5);
+  }
+
+  strong {
+    padding-block: var(--space-200) var(--space-300);
+    font: var(--font-3);
+    color: var(--white);
+  }
+
+  button {
+    margin-inline-end: var(--space-500);
+    block-size: 0;
+    inline-size: 0;
+    border: var(--space-100) solid hsla(from var(--white) h s l / 0.5);
+    border-radius: 100%;
+    overflow: hidden;
+
+    &:is(:hover, :focus, [aria-selected="true"]) {
+      border: var(--space-100) solid var(--white);
+    }
+  }
+}
