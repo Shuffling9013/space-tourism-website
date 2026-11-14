@@ -9,10 +9,10 @@ function Technology() {
 
       <picture>
         <source
-          srcset={tech.images.landscape}
+          srcset={tech.images.portrait}
           media="(orientation: landscape)"
         />
-        <img src={tech.images.portrait} alt={tech.name} />
+        <img src={tech.images.landscape} alt={tech.name} />
       </picture>,
 
       <article>

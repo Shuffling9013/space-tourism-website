@@ -147,16 +147,3 @@ h1 {
   font: var(--font-5);
   letter-spacing: var(--space-50);
 }
-
-p {
-  font: var(--font-9);
-}
-
-p,
-button {
-  color: var(--blue-300);
-}
-
-strong {
-  display: block;
-}

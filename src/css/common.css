@@ -7,6 +7,7 @@
   button {
     font: var(--font-8);
     letter-spacing: var(--space-25);
+    color: var(--blue-300);
 
     &:is(:focus, :hover) {
       box-shadow: inset 0 -0.25ch oklab(from var(--white) l a b / 0.5);
@@ -27,5 +28,24 @@
         font-weight: 700;
       }
     }
+  }
+}
+
+article {
+  h2 {
+    font: var(--font-4);
+    color: hsla(from var(--white) h s l / 0.5);
+  }
+
+  p {
+    font: var(--font-9);
+    color: var(--blue-300);
+  }
+
+  strong {
+    display: block;
+    padding-block: var(--space-200) var(--space-300);
+    font: var(--font-3);
+    color: var(--white);
   }
 }

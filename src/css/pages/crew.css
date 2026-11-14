@@ -21,17 +21,6 @@ section[aria-labelledby="crew-heading"] {
     grid-area: 2 / 2 / span 2;
   }
 
-  h2 {
-    font: var(--font-4);
-    color: hsla(from var(--white) h s l / 0.5);
-  }
-
-  strong {
-    padding-block: var(--space-200) var(--space-300);
-    font: var(--font-3);
-    color: var(--white);
-  }
-
   button {
     margin-inline-end: var(--space-500);
     block-size: 0;
