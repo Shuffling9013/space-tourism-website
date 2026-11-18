@@ -1,25 +1,25 @@
-import { useId } from "hono/jsx";
 import type { JSX } from "hono/jsx/jsx-runtime";
 
-function useTabs(name: string, routes: [string, ...JSX.Element[]][]) {
-  const id = useId();
+function useTabs(name: string, table: Record<string, JSX.Element[]>) {
+  const normalize = (id: string) => id.replace(/\s/g, "-");
+  const routes = Object.entries(table);
 
   const tablist = (
-    <div role="tablist" aria-label={name}>
-      {routes.map(([path, ...elements], routeId) => (
+    <div ref={initTabList} role="tablist" aria-label={name}>
+      {routes.map(([id, elements]) => (
         <button
-          id={`${id}-${routeId}`}
+          id={normalize(id)}
           type="button"
           role="tab"
           aria-controls={Array(elements.length)
             .keys()
-            .map((i) => `${id}-${routeId}-${i}`)
+            .map((idx) => `${normalize(id)}-${idx}`)
             .toArray()
             .join(" ")}
-          aria-selected={0 === routeId}
-          tabindex={0 === routeId ? 0 : -1}
+          aria-selected={id === routes[0]?.[0]}
+          tabindex={id === routes[0]?.[0] ? 0 : -1}
         >
-          {path}
+          {id}
         </button>
       ))}
     </div>
@@ -27,15 +27,15 @@ function useTabs(name: string, routes: [string, ...JSX.Element[]][]) {
 
   const panels = [] as JSX.Element[][];
 
-  for (const [routeId, [_, ...elements]] of routes.entries()) {
-    for (const [elementId, element] of elements.entries()) {
-      panels[elementId] ??= [];
-      panels[elementId].push(
+  for (const [id, elements] of routes) {
+    for (const [elementIdx, element] of elements.entries()) {
+      panels[elementIdx] ??= [];
+      panels[elementIdx].push(
         <section
-          id={`${id}-${routeId}-${elementId}`}
+          id={`${normalize(id)}-${elementIdx}`}
           role="tabpanel"
-          aria-labelledby={`${id}-${routeId}`}
-          aria-hidden={0 !== routeId}
+          aria-labelledby={normalize(id)}
+          aria-hidden={id !== routes[0]?.[0]}
         >
           {element}
         </section>,
