@@ -8,8 +8,9 @@
   scrollbar-gutter: stable;
 }
 
-:where(body) {
+:where(html, body) {
   min-block-size: 100dvh;
+  min-inline-size: min-content;
 }
 
 :where(h1, h2, h3, h4, h5, h6) {
@@ -27,6 +28,12 @@
 :where(picture, img) {
   display: block;
   max-block-size: 100%;
+  max-inline-size: 100%;
+  block-size: 100%;
+
+  img {
+    object-fit: contain;
+  }
 }
 
 :where(mark) {

@@ -1,24 +1,19 @@
-section[aria-labelledby="crew-heading"] {
+[aria-labelledby="crew"] > section {
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  grid-template-columns: 1fr 1fr;
-
-  h1 {
-    grid-column: span 2;
-  }
-
-  [role="tabpanel"]:has(article) {
-    grid-area: 2 / 1;
-    place-self: center start;
-  }
+  grid-template-rows: 1fr auto;
+  grid-template-columns: fit-content(55ch) 1fr;
+  place-items: center;
+  gap: var(--space-500) var(--space-400);
 
   [role="tablist"] {
-    grid-row: 3;
-    padding-block-end: var(--space-600);
+    grid-row: 2;
+    place-self: start;
+    margin-block-end: var(--space-600);
   }
 
   [role="tabpanel"]:has(picture) {
-    grid-area: 2 / 2 / span 2;
+    grid-row: span 2;
+    mask-image: linear-gradient(to top, transparent, red var(--space-600));
   }
 
   button {

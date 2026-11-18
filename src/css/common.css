@@ -1,8 +1,9 @@
 [role="tablist"] {
-  --with-counter: false;
+  --with-counter: none;
+  --counter-style: decimal-leading-zero;
 
   container-type: normal;
-  counter-reset: count -1;
+  counter-reset: count var(--with-counter);
 
   button {
     font: var(--font-8);
@@ -19,11 +20,11 @@
       color: var(--white);
     }
 
-    @container style(--with-counter: true) {
+    @container not style(--with-counter: none) {
       counter-increment: count;
 
       &::before {
-        content: counter(count, decimal-leading-zero);
+        content: counter(count, var(--counter-style));
         padding-inline-end: 0.5ch;
         font-weight: 700;
       }
