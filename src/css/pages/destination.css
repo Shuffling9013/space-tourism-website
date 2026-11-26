@@ -12,6 +12,11 @@
 
   [role="tabpanel"]:has(picture) {
     grid-row: span 2;
+    max-inline-size: 50%;
+
+    @media (64rem <= width) {
+      max-inline-size: unset;
+    }
   }
 
   [role="tab"] {

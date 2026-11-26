@@ -80,7 +80,7 @@ main {
   inline-size: 100%;
 
   & > [role="tabpanel"] {
-    margin: calc(var(--space-300) * (1 + var(--rf)));
+    padding: calc(var(--space-300) * (1 + var(--rf)));
     block-size: 100%;
   }
 }
