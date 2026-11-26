@@ -1,25 +1,24 @@
 [aria-labelledby="home"] {
   display: grid;
-  grid-template-columns: auto auto;
-  place-items: center;
+  place-items: end center;
+
+  @media (48rem <= width) {
+    grid-template-columns: auto auto;
+  }
 
   article {
-    max-inline-size: 65ch;
+    text-wrap: balance;
+    margin-block-end: 1lh;
 
-    h1 {
-      color: var(--blue-300);
-      padding-block-end: 0;
-    }
-
-    strong {
-      margin-block-start: var(--space-300);
-      font: var(--font-1);
+    @media (48rem <= width) {
+      margin-block-end: 0;
+      text-align: start;
     }
   }
 
   button {
-    block-size: calc(2 * var(--space-1600));
-    inline-size: calc(2 * var(--space-1600));
+    block-size: calc(var(--space-1600) * (1.125 + var(--rf)));
+    inline-size: calc(var(--space-1600) * (1.125 + var(--rf)));
     border-radius: 100%;
     font: var(--font-4);
     color: var(--blue-900);

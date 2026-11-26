@@ -6,51 +6,91 @@ body {
 header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
 
-  picture {
-    padding-inline: var(--space-600);
+  picture:has([alt="logo"]) {
+    margin: var(--space-300);
+    inline-size: var(--space-600);
   }
 
-  hr {
-    flex: 1;
-    position: relative;
-    z-index: 1;
-    left: var(--space-200);
+  button:has([alt="open-menu"], [alt="close-menu"]) {
+    margin: var(--space-300);
+  }
+
+  nav {
+    background-color: hsla(from var(--white) h s l / 0.05);
+    backdrop-filter: blur(var(--space-1000));
+    block-size: 100%;
+  }
+
+  :popover-open {
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    position: absolute;
+    inset: unset;
+    top: 0;
+    right: 0;
+    border: none;
   }
 
   [role="tablist"] {
     --with-counter: -1;
+    --direction: column;
+  }
 
-    display: flex;
-    padding-inline: var(--space-800) var(--space-600);
-    gap: var(--space-600);
+  [role="tab"] {
+    padding-inline: var(--space-300) var(--space-1000);
+  }
 
-    button {
-      block-size: var(--space-800);
+  @media (48rem <= width) {
+    hr {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+      left: var(--space-200);
+    }
+
+    [popovertarget] {
+      display: none;
+    }
+
+    nav {
+      display: block;
+      block-size: auto;
+      position: relative;
+      border: none;
+    }
+
+    [role="tablist"] {
+      --direction: row;
+      padding-inline: var(--space-600) var(--space-300);
+    }
+
+    [role="tab"] {
+      padding: var(--space-600) 0;
     }
   }
 }
 
 main {
   justify-self: center;
-  padding: var(--space-600);
-  max-block-size: 50rem;
-  max-inline-size: 75rem;
+  max-block-size: 60rem;
+  max-inline-size: 80rem;
   inline-size: 100%;
 
-  &:has([aria-labelledby="home"][aria-hidden="false"]) {
-    margin-block: auto 0;
-    padding-block: var(--space-1600);
-  }
-
-  &:has([aria-labelledby="technology"][aria-hidden="false"]) {
-    padding-inline-end: 0;
-  }
-
-  &:has([aria-labelledby="home"][aria-hidden="true"]) > [role="tabpanel"] {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    align-items: center;
+  & > [role="tabpanel"] {
+    margin: calc(var(--space-300) * (1 + var(--rf)));
     block-size: 100%;
+
+    &[aria-labelledby="technology"] {
+      margin: 0;
+    }
+
+    &:not([aria-labelledby="home"]) {
+      h1 {
+        margin-block: var(--space-300);
+      }
+    }
   }
 }

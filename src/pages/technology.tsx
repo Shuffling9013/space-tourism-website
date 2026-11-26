@@ -20,7 +20,8 @@ function Technology() {
 
           <article>
             <h2>
-              The terminology...<strong>{tech.name}</strong>
+              <span>The terminology...</span>
+              <strong>{tech.name}</strong>
             </h2>
             <p>{tech.description}</p>
           </article>,

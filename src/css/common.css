@@ -1,23 +1,33 @@
 [role="tablist"] {
+  --direction: row;
   --with-counter: none;
   --counter-style: decimal-leading-zero;
-
+  display: flex;
+  flex-direction: var(--direction);
+  gap: var(--space-400);
   container-type: normal;
   counter-reset: count var(--with-counter);
 
   button {
+    --offset: 0 -0.375ch;
+
     font: var(--font-8);
     letter-spacing: var(--space-25);
+    text-align: start;
     color: var(--blue-300);
 
     &:is(:focus, :hover) {
-      box-shadow: inset 0 -0.25ch oklab(from var(--white) l a b / 0.5);
+      box-shadow: inset var(--offset) hsla(from var(--white) h s l / 0.5);
       color: var(--white);
     }
 
     &[aria-selected="true"] {
-      box-shadow: inset 0 -0.25ch var(--white);
+      box-shadow: inset var(--offset) var(--white);
       color: var(--white);
+    }
+
+    @container style(--direction: column) {
+      --offset: -0.375ch 0;
     }
 
     @container not style(--with-counter: none) {
@@ -32,21 +42,60 @@
   }
 }
 
-article {
-  h2 {
-    font: var(--font-4);
-    color: hsla(from var(--white) h s l / 0.5);
+h1 {
+  text-align: center;
+
+  @media (48rem <= width) {
+    text-align: start;
   }
 
-  p {
-    font: var(--font-9);
+  &:not(:has(span)) {
+    font: var(--font-5);
+    letter-spacing: var(--space-50);
+  }
+
+  span {
+    font: var(--font-5);
+    letter-spacing: var(--space-50);
     color: var(--blue-300);
   }
 
   strong {
     display: block;
-    padding-block: var(--space-200) var(--space-300);
-    font: var(--font-3);
-    color: var(--white);
+    margin-block: var(--space-300);
+    font: var(--font-1);
+  }
+}
+
+article {
+  max-inline-size: 64ch;
+  text-align: center;
+
+  @media (64rem <= width) {
+    text-align: start;
+  }
+
+  h2 {
+    &:not(:has(span)) {
+      margin-block-end: var(--space-200);
+      font: var(--font-2);
+      color: var(--white);
+    }
+
+    span {
+      font: var(--font-4);
+      opacity: 0.5;
+    }
+
+    strong {
+      display: block;
+      margin-block: var(--space-200) var(--space-300);
+      font: var(--font-3);
+    }
+  }
+
+  p {
+    font: var(--font-9);
+    color: var(--blue-300);
   }
 }

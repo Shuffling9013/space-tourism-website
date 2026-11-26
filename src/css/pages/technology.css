@@ -1,32 +1,37 @@
 [aria-labelledby="technology"] > section {
   display: grid;
-  grid-template-columns: auto fit-content(55ch) 1fr;
-  place-items: center end;
-  column-gap: var(--space-800);
+  place-items: center;
+  gap: var(--space-300);
 
-  [role="tablist"] {
-    grid-row: 1;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-400);
+  @media (64rem <= width) {
+    grid-template-columns: auto fit-content(64ch) 1fr;
+    place-items: center end;
+
+    [role="tablist"] {
+      --direction: column;
+      grid-row: 1;
+    }
+
+    [role="tabpanel"]:has(article) {
+      grid-row: 1;
+    }
+
+    [role="tabpanel"]:has(picture) {
+      grid-column: 3;
+    }
   }
 
-  [role="tabpanel"]:has(article) {
-    grid-row: 1;
-    padding-block: var(--space-1600);
-  }
-
-  [role="tabpanel"]:has(picture) {
-    grid-column: 3;
+  article {
+    padding: var(--space-300);
   }
 
   button {
-    block-size: var(--space-1000);
-    inline-size: var(--space-1000);
-    border: var(--space-25) solid hsla(from var(--white) h s l / 0.25);
+    block-size: calc(var(--space-500) * (1 + var(--rf)));
+    inline-size: calc(var(--space-500) * (1 + var(--rf)));
+    border: 0.075em solid hsla(from var(--white) h s l / 0.25);
     border-radius: 100%;
-    box-shadow: none;
     font: var(--font-4);
+    text-align: center;
     color: var(--white);
 
     &:is(:focus, :hover, [aria-selected="true"]) {

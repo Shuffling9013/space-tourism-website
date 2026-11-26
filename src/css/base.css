@@ -52,40 +52,40 @@
   --space-50: 0.25rem;
   --space-25: 0.125rem;
 
-  --font-1: 9rem "Bellefair", serif;
-  --font-2: 6.25rem "Bellefair", serif;
-  --font-3: 3.5rem "Bellefair", serif;
-  --font-4: 2rem "Bellefair", serif;
-  --font-5: 1.75rem "Barlow Condensed", sans-serif;
-  --font-6: 1.75rem "Bellefair", serif;
-  --font-7: 0.875rem "Barlow Condensed", sans-serif;
-  --font-8: 1rem "Barlow Condensed", sans-serif;
-  --font-9: 1.125rem / 1.8 "Barlow", sans-serif;
+  --font-1: 9em "Bellefair", serif;
+  --font-2: 6.25em "Bellefair", serif;
+  --font-3: 3.5em "Bellefair", serif;
+  --font-4: 2em "Bellefair", serif;
+  --font-5: 1.75em "Barlow Condensed", sans-serif;
+  --font-6: 1.75em "Bellefair", serif;
+  --font-7: 0.875em "Barlow Condensed", sans-serif;
+  --font-8: 1em "Barlow Condensed", sans-serif;
+  --font-9: 1.125em / 1.8 "Barlow", sans-serif;
 
   --rf: clamp(0, (100vw - 375px) / (1440px - 375px), 1);
-  --font-size: calc(14px + 4px * var(--rf));
+  --font-size: calc(12px + 4px * var(--rf));
   --font-family: "Barlow", sans-serif;
 }
 
 body {
   --background-image: url("../../assets/home/background-home-mobile.jpg");
 
-  @media (756px <= width) {
+  @media (48rem <= width) {
     --background-image: url("../../assets/home/background-home-tablet.jpg");
   }
 
-  @media (1024px <= width) {
+  @media (64rem <= width) {
     --background-image: url("../../assets/home/background-home-desktop.jpg");
   }
 
   &:has([aria-hidden="false"][aria-labelledby="destination"]) {
     --background-image: url("../../assets/destination/background-destination-mobile.jpg");
 
-    @media (756px <= width) {
+    @media (48rem <= width) {
       --background-image: url("../../assets/destination/background-destination-tablet.jpg");
     }
 
-    @media (1024px <= width) {
+    @media (64rem <= width) {
       --background-image: url("../../assets/destination/background-destination-desktop.jpg");
     }
   }
@@ -93,11 +93,11 @@ body {
   &:has([aria-hidden="false"][aria-labelledby="crew"]) {
     --background-image: url("../../assets/crew/background-crew-mobile.jpg");
 
-    @media (756px <= width) {
+    @media (48rem <= width) {
       --background-image: url("../../assets/crew/background-crew-tablet.jpg");
     }
 
-    @media (1024px <= width) {
+    @media (64rem <= width) {
       --background-image: url("../../assets/crew/background-crew-desktop.jpg");
     }
   }
@@ -105,11 +105,11 @@ body {
   &:has([aria-hidden="false"][aria-labelledby="technology"]) {
     --background-image: url("../../assets/technology/background-technology-mobile.jpg");
 
-    @media (756px <= width) {
+    @media (48rem <= width) {
       --background-image: url("../../assets/technology/background-technology-tablet.jpg");
     }
 
-    @media (1024px <= width) {
+    @media (64rem <= width) {
       --background-image: url("../../assets/technology/background-technology-desktop.jpg");
     }
   }
@@ -119,11 +119,6 @@ body {
   font-family: var(--font-family);
   color: var(--white);
   background: center / cover no-repeat var(--background-image);
-}
-
-nav {
-  background-color: hsla(from var(--white) h s l / 0.05);
-  backdrop-filter: blur(var(--space-1000));
 }
 
 mark {
@@ -137,10 +132,4 @@ dl,
 button,
 strong {
   text-transform: uppercase;
-}
-
-h1 {
-  padding-block-end: var(--space-300);
-  font: var(--font-5);
-  letter-spacing: var(--space-50);
 }
