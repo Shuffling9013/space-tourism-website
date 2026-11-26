@@ -11,10 +11,7 @@ function Technology() {
         String(i + 1),
         [
           <picture>
-            <source
-              srcset={tech.images.portrait}
-              media="(orientation: landscape)"
-            />
+            <source srcset={tech.images.portrait} media="(64rem <= width)" />
             <img src={tech.images.landscape} alt={tech.name} />
           </picture>,
 

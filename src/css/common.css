@@ -50,6 +50,7 @@ h1 {
   }
 
   &:not(:has(span)) {
+    margin-block: var(--space-300);
     font: var(--font-5);
     letter-spacing: var(--space-50);
   }

@@ -82,15 +82,5 @@ main {
   & > [role="tabpanel"] {
     margin: calc(var(--space-300) * (1 + var(--rf)));
     block-size: 100%;
-
-    &[aria-labelledby="technology"] {
-      margin: 0;
-    }
-
-    &:not([aria-labelledby="home"]) {
-      h1 {
-        margin-block: var(--space-300);
-      }
-    }
   }
 }
