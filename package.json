@@ -3,16 +3,20 @@
   "scripts": {
     "build": "node tools/build.ts",
     "dev": "node --watch tools/dev.ts",
-    "fmt": "biome check --fix"
+    "fmt": "eslint --flag unstable_native_nodejs_ts_config --fix && prettier . -w"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.4",
-    "@hono/node-server": "^2.1.5",
+    "@eslint/js": "^10.0.1",
+    "@hono/node-server": "^2.1.11",
     "@playwright/test": "^1.64.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "esbuild": "^0.28.2",
-    "hono": "^4.13.14",
-    "typescript": "^6.0.3"
+    "eslint": "^10.16.0",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "hono": "^5.0.0",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
   },
   "allowScripts": {
     "esbuild@0.28.2": false

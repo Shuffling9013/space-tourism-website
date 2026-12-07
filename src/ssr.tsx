@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import type { PropsWithChildren } from "hono/jsx";
 import { jsxRenderer } from "hono/jsx-renderer";
+
 import App from "./app.tsx";
 
 const Layout = (props: PropsWithChildren) => (
@@ -17,13 +18,9 @@ const Layout = (props: PropsWithChildren) => (
   </html>
 );
 
-function ssr() {
-  const app = new Hono();
+const ssr = new Hono();
 
-  app.use(jsxRenderer(Layout));
-  app.get("/", (c) => c.render(<App />));
-
-  return app;
-}
+ssr.use(jsxRenderer(Layout));
+ssr.get("/", (c) => c.render(<App />));
 
 export default ssr;

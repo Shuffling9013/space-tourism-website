@@ -1,4 +1,5 @@
 import test from "node:test";
+
 import { chromium, expect, type Locator, type Page } from "@playwright/test";
 
 test("navigation", async (t) => {

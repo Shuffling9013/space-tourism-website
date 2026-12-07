@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+
 import esbuild from "esbuild";
 import { toSSG } from "hono/ssg";
 
@@ -38,10 +39,7 @@ await esbuild.build({
     ".webp": "copy",
     ".woff2": "copy",
   },
-  define: {
-    "import.meta.hmr": "false",
-  },
 });
 
 const ssr = (await import(ssrPath)) as typeof import("../src/ssr.tsx");
-await toSSG(ssr.default(), fs, { dir: "./build" });
+await toSSG(ssr.default, fs, { dir: "./build" });
