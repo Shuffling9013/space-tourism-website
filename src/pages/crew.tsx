@@ -1,4 +1,5 @@
 import { useId } from "hono/jsx";
+
 import data from "../data.json" with { type: "json" };
 import { useTabs } from "../feats/tabs.tsx";
 
@@ -11,10 +12,10 @@ function Crew() {
         crew.name,
         [
           <article>
-            <h2>
+            <h3>
               <span>{crew.name}</span>
               <strong>{crew.role}</strong>
-            </h2>
+            </h3>
             <p>{crew.bio}</p>
           </article>,
 
@@ -27,16 +28,14 @@ function Crew() {
   );
 
   return (
-    <>
-      <h1 id={id}>
+    <section aria-labelledby={id}>
+      <h2 id={id}>
         <mark>02</mark> Meet your crew
-      </h1>
-      <section aria-labelledby={id}>
-        {crews.panels[0]}
-        {crews.tablist}
-        {crews.panels[1]}
-      </section>
-    </>
+      </h2>
+      {crews.panels[0]}
+      {crews.tablist}
+      {crews.panels[1]}
+    </section>
   );
 }
 

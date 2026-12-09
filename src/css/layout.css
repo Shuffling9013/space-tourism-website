@@ -4,9 +4,9 @@ body {
 }
 
 header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  place-items: center;
 
   picture:has([alt="logo"]) {
     margin: var(--space-300);
@@ -17,26 +17,25 @@ header {
     margin: var(--space-300);
   }
 
-  nav {
-    background-color: hsla(from var(--white) h s l / 0.05);
+  [popover] {
+    border: none;
+    background-color: alpha(from var(--white) / 5%);
     backdrop-filter: blur(var(--space-1000));
-    block-size: 100%;
   }
 
   :popover-open {
     display: flex;
     flex-direction: column;
     align-items: end;
-    position: absolute;
     inset: unset;
     top: 0;
     right: 0;
-    border: none;
+    block-size: 100%;
   }
 
   [role="tablist"] {
-    --with-counter: -1;
     --direction: column;
+    --counter-init: 0;
   }
 
   [role="tab"] {
@@ -44,22 +43,14 @@ header {
   }
 
   @media (48rem <= width) {
-    hr {
-      flex: 1;
-      position: relative;
-      z-index: 1;
-      left: var(--space-200);
-    }
-
     [popovertarget] {
       display: none;
     }
 
-    nav {
-      display: block;
+    [popover] {
+      display: unset;
       block-size: auto;
-      position: relative;
-      border: none;
+      position: static;
     }
 
     [role="tablist"] {
@@ -68,19 +59,45 @@ header {
     }
 
     [role="tab"] {
-      padding: var(--space-600) 0;
+      padding: 0;
+      block-size: var(--space-1200);
+    }
+  }
+
+  @media (64rem <= width) {
+    hr {
+      z-index: 1;
+      transform: translateX(var(--space-200));
+      inline-size: 100%;
     }
   }
 }
 
 main {
   justify-self: center;
-  max-block-size: 60rem;
+  padding: var(--space-300);
+  max-block-size: 45rem;
   max-inline-size: 80rem;
-  inline-size: 100%;
 
   & > [role="tabpanel"] {
-    padding: calc(var(--space-300) * (1 + var(--rf)));
     block-size: 100%;
+    inline-size: 100%;
   }
+}
+
+h2 {
+  margin-block-end: var(--space-300);
+
+  mark {
+    margin-inline-end: var(--space-300);
+  }
+
+  @media (48rem <= width) {
+    justify-self: start;
+    grid-column: 1 / -1;
+  }
+}
+
+p {
+  max-inline-size: 56ch;
 }

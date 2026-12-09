@@ -2,6 +2,7 @@
 @import "./css/base.css" layer(base);
 @import "./css/common.css" layer(common);
 @import "./css/layout.css" layer(layout);
+@import "./css/typography.css" layer(typography);
 @import "./css/pages/home.css" layer(home);
 @import "./css/pages/destination.css" layer(destination);
 @import "./css/pages/crew.css" layer(crew);

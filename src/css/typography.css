@@ -1,0 +1,115 @@
+:root {
+  --font-1: calc(80px + var(--ns) * 64px) "Bellefair", serif;
+  --font-2: calc(56px + var(--ns) * 40px) "Bellefair", serif;
+  --font-3: calc(24px + var(--ns) * 32px) "Bellefair", serif;
+  --font-4: calc(18px + var(--ns) * 14px) "Bellefair", serif;
+  --font-5: calc(20px + var(--ns) * 8px) "Barlow Condensed", sans-serif;
+  --font-6: calc(16px + var(--ns) * 12px) "Bellefair", serif;
+  --font-7: 14px "Barlow Condensed", sans-serif;
+  --font-8: calc(14px + var(--ns) * 2px) "Barlow Condensed", sans-serif;
+  --font-9: calc(15px + var(--ns) * 3px) / 1.8 "Barlow", sans-serif;
+}
+
+[role="tab"] {
+  text-transform: uppercase;
+  text-align: start;
+  font: var(--font-8);
+  color: var(--blue-300);
+
+  &:is([aria-selected="true"], :hover, :focus) {
+    color: var(--white);
+  }
+
+  &::before {
+    font-weight: 700;
+  }
+}
+
+article {
+  text-align: center;
+  text-transform: uppercase;
+
+  @media (64rem <= width) {
+    text-align: start;
+  }
+
+  p {
+    text-transform: none;
+    font: var(--font-9);
+    color: var(--blue-300);
+  }
+}
+
+h1 {
+  text-transform: uppercase;
+
+  strong {
+    font: var(--font-1);
+  }
+
+  span {
+    font: var(--font-6);
+    color: var(--blue-300);
+
+    @media (64rem <= width) {
+      font: var(--font-5);
+    }
+  }
+}
+
+h2 {
+  font: var(--font-6);
+  font-family: "Barlow Condensed";
+  text-align: center;
+  text-transform: uppercase;
+
+  @media (48rem <= width) {
+    font: var(--font-5);
+    text-align: start;
+  }
+}
+
+h3 {
+  &:not(:has(*)) {
+    font: var(--font-2);
+  }
+
+  span {
+    font: var(--font-4);
+    color: alpha(from var(--white) / 50%);
+  }
+
+  strong {
+    font: var(--font-3);
+  }
+}
+
+dt {
+  font: var(--font-7);
+  font-size: 14px;
+}
+
+dd {
+  font: var(--font-6);
+  font-size: 28px;
+}
+
+[aria-labelledby="home"] {
+  button {
+    text-transform: uppercase;
+    font: var(--font-4);
+    color: var(--blue-900);
+    background-color: var(--white);
+  }
+
+  article {
+    @media (48rem <= width) {
+      text-align: start;
+    }
+  }
+}
+
+[aria-labelledby="technology"] [role="tab"]::before {
+  font: var(--font-4);
+  font-weight: 400;
+}

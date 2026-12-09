@@ -52,22 +52,10 @@
   --space-50: 0.25rem;
   --space-25: 0.125rem;
 
-  --font-1: 9em "Bellefair", serif;
-  --font-2: 6.25em "Bellefair", serif;
-  --font-3: 3.5em "Bellefair", serif;
-  --font-4: 2em "Bellefair", serif;
-  --font-5: 1.75em "Barlow Condensed", sans-serif;
-  --font-6: 1.75em "Bellefair", serif;
-  --font-7: 0.875em "Barlow Condensed", sans-serif;
-  --font-8: 1em "Barlow Condensed", sans-serif;
-  --font-9: 1.125em / 1.8 "Barlow", sans-serif;
-
-  --rf: clamp(0, (100vw - 375px) / (1440px - 375px), 1);
-  --font-size: calc(12px + 4px * var(--rf));
+  --ns: progress(100vw, 375px, 1440px);
+  --font-size: calc(15px + var(--ns) * 3px);
   --font-family: "Barlow", sans-serif;
-}
 
-body {
   --background-image: url("../../assets/home/background-home-mobile.jpg");
 
   @media (48rem <= width) {
@@ -78,7 +66,7 @@ body {
     --background-image: url("../../assets/home/background-home-desktop.jpg");
   }
 
-  &:has([aria-hidden="false"][aria-labelledby="destination"]) {
+  &:has(#destination[aria-selected="true"]) {
     --background-image: url("../../assets/destination/background-destination-mobile.jpg");
 
     @media (48rem <= width) {
@@ -90,7 +78,7 @@ body {
     }
   }
 
-  &:has([aria-hidden="false"][aria-labelledby="crew"]) {
+  &:has(#crew[aria-selected="true"]) {
     --background-image: url("../../assets/crew/background-crew-mobile.jpg");
 
     @media (48rem <= width) {
@@ -102,7 +90,7 @@ body {
     }
   }
 
-  &:has([aria-hidden="false"][aria-labelledby="technology"]) {
+  &:has(#technology[aria-selected="true"]) {
     --background-image: url("../../assets/technology/background-technology-mobile.jpg");
 
     @media (48rem <= width) {
@@ -113,7 +101,9 @@ body {
       --background-image: url("../../assets/technology/background-technology-desktop.jpg");
     }
   }
+}
 
+body {
   font-weight: 400;
   font-size: var(--font-size);
   font-family: var(--font-family);
@@ -126,10 +116,6 @@ mark {
   opacity: 0.25;
 }
 
-h1,
-h2,
-dl,
-button,
 strong {
-  text-transform: uppercase;
+  display: block;
 }

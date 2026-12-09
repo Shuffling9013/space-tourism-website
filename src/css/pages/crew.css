@@ -1,34 +1,51 @@
 [aria-labelledby="crew"] > section {
   display: grid;
   place-items: center;
-  gap: var(--space-500) var(--space-400);
 
-  @media (64rem <= width) {
-    grid-template-rows: 1fr auto;
-    grid-template-columns: fit-content(64ch) 1fr;
+  article {
+    margin-block: var(--space-500) var(--space-300);
+  }
 
-    [role="tablist"] {
-      grid-row: 2;
-      place-self: start;
-      margin-block: var(--space-200);
+  p {
+    margin-block-start: var(--space-300);
+  }
+
+  [role="tablist"] {
+    justify-content: center;
+
+    [role="tab"] {
+      block-size: calc(var(--space-100) * (1 + var(--ns)));
+      inline-size: calc(var(--space-100) * (1 + var(--ns)));
+      border-radius: 100%;
+      overflow: hidden;
+      color: transparent;
+      background-color: alpha(from var(--white) / 50%);
+
+      &:is(:hover, :focus, [aria-selected="true"]) {
+        background-color: var(--white);
+      }
     }
   }
 
   [role="tabpanel"]:has(picture) {
-    grid-row: span 2;
-    mask-image: linear-gradient(to top, transparent, red var(--space-600));
+    margin-block-start: var(--space-400);
+    mask-image: linear-gradient(to top, transparent, #fff var(--space-600));
   }
 
-  button {
-    block-size: calc(var(--space-100) * (1 + 0.5 * var(--rf)));
-    inline-size: calc(var(--space-100) * (1 + 0.5 * var(--rf)));
-    border-radius: 100%;
-    overflow: hidden;
-    color: transparent;
-    background-color: hsla(from var(--white) h s l / 0.5);
+  @media (64rem <= width) {
+    grid-template-rows: min-content 1fr min-content;
+    grid-template-columns: 1fr 1fr;
+    justify-items: start;
+    column-gap: var(--space-300);
 
-    &:is(:hover, :focus, [aria-selected="true"]) {
-      background-color: var(--white);
+    [role="tablist"] {
+      margin-block: var(--space-500) var(--space-600);
+    }
+
+    [role="tabpanel"]:has(picture) {
+      justify-self: center;
+      grid-row: 2 / span 2;
+      grid-column: 2;
     }
   }
 }

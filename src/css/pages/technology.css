@@ -1,62 +1,65 @@
-[aria-labelledby="technology"] {
-  @media (64rem <= width) {
-    margin-inline-end: 0;
-  }
-}
-
 [aria-labelledby="technology"] > section {
   display: grid;
   place-items: center;
-  gap: var(--space-300);
 
   [role="tabpanel"]:has(picture) {
+    margin-block-start: var(--space-800);
     inline-size: 0;
 
     img {
-      position: relative;
-      right: 50dvw;
+      transform: translateX(-50vw);
       max-inline-size: none;
-      inline-size: 100dvw;
+      inline-size: 100vw;
     }
   }
 
-  button {
-    block-size: calc(var(--space-500) * (1 + var(--rf)));
-    inline-size: calc(var(--space-500) * (1 + var(--rf)));
-    border: 0.075em solid hsla(from var(--white) h s l / 0.25);
-    border-radius: 100%;
-    font: var(--font-4);
-    text-align: center;
-    color: var(--white);
+  [role="tablist"] {
+    --counter-init: 1;
+    --counter-only: true;
+    --counter-style: decimal;
 
-    &:is(:focus, :hover, [aria-selected="true"]) {
-      color: var(--blue-900);
-      background-color: var(--white);
+    margin-block: var(--space-400) var(--space-500);
+
+    [role="tab"] {
+      block-size: calc(var(--space-500) * (1 + var(--ns)));
+      inline-size: calc(var(--space-500) * (1 + var(--ns)));
+      border-radius: 100%;
+      border: var(--space-25) solid alpha(from var(--white) / 25%);
+
+      &:is(:focus, :hover, [aria-selected="true"]) {
+        color: var(--blue-900);
+        background-color: var(--white);
+      }
     }
+  }
+
+  p {
+    margin-block-start: var(--space-200);
   }
 
   @media (64rem <= width) {
-    grid-template-columns: auto fit-content(64ch) 1fr;
-    place-items: center end;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: auto 1fr 1fr;
+    column-gap: var(--space-300);
+    block-size: 100%;
+
+    [role="tabpanel"]:has(picture) {
+      grid-row: 2;
+      grid-column: 3;
+      margin-block: 0;
+      inline-size: 100%;
+
+      img {
+        transform: unset;
+        max-inline-size: unset;
+        inline-size: calc(100% + var(--space-300));
+      }
+    }
 
     [role="tablist"] {
       --direction: column;
-      grid-row: 1;
-    }
-
-    [role="tabpanel"]:has(article) {
-      grid-row: 1;
-    }
-
-    [role="tabpanel"]:has(picture) {
-      grid-column: 3;
-      inline-size: unset;
-
-      img {
-        position: unset;
-        max-inline-size: unset;
-        inline-size: unset;
-      }
+      margin-block: 0;
+      margin-inline-end: var(--space-500);
     }
   }
 }

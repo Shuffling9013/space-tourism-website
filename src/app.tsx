@@ -1,4 +1,5 @@
 import { useId } from "hono/jsx";
+
 import { useTabs } from "./feats/tabs.tsx";
 import Crew from "./pages/crew.tsx";
 import Destination from "./pages/destination.tsx";
@@ -21,8 +22,7 @@ function App() {
           <img src="/assets/shared/logo.svg" alt="logo" />
         </picture>
         <hr />
-
-        <nav id={id} popover>
+        <nav id={id} popover="auto">
           <button type="button" popovertarget={id} popovertargetaction="hide">
             <picture>
               <img src="/assets/shared/icon-close.svg" alt="close-menu" />
@@ -30,7 +30,6 @@ function App() {
           </button>
           {pages.tablist}
         </nav>
-
         <button type="button" popovertarget={id}>
           <picture>
             <img src="/assets/shared/icon-hamburger.svg" alt="open-menu" />
