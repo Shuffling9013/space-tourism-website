@@ -1,19 +1,21 @@
 :root {
-  --font-1: calc(80px + var(--ns) * 64px) "Bellefair", serif;
-  --font-2: calc(56px + var(--ns) * 40px) "Bellefair", serif;
-  --font-3: calc(24px + var(--ns) * 32px) "Bellefair", serif;
-  --font-4: calc(18px + var(--ns) * 14px) "Bellefair", serif;
-  --font-5: calc(20px + var(--ns) * 8px) "Barlow Condensed", sans-serif;
-  --font-6: calc(16px + var(--ns) * 12px) "Bellefair", serif;
-  --font-7: 14px "Barlow Condensed", sans-serif;
-  --font-8: calc(14px + var(--ns) * 2px) "Barlow Condensed", sans-serif;
-  --font-9: calc(15px + var(--ns) * 3px) / 1.8 "Barlow", sans-serif;
+  --font-1: calc(5rem + var(--ns) * 4rem) "Bellefair", serif;
+  --font-2: calc(3.5rem + var(--ns) * 2.5rem) "Bellefair", serif;
+  --font-3: calc(1.5rem + var(--ns) * 2rem) "Bellefair", serif;
+  --font-4: calc(1.125rem + var(--ns) * 0.875rem) "Bellefair", serif;
+  --font-5: calc(1.25rem + var(--ns) * 0.5rem) "Barlow Condensed", sans-serif;
+  --font-6: calc(1rem + var(--ns) * 0.75rem) "Bellefair", serif;
+  --font-7: 0.875rem "Barlow Condensed", sans-serif;
+  --font-8:
+    calc(0.875rem + var(--ns) * 0.125rem) "Barlow Condensed", sans-serif;
+  --font-9: calc(0.9375rem + var(--ns) * 0.1875rem) / 1.8 "Barlow", sans-serif;
 }
 
 [role="tab"] {
   text-transform: uppercase;
   text-align: start;
   font: var(--font-8);
+  letter-spacing: 15%;
   color: var(--blue-300);
 
   &:is([aria-selected="true"], :hover, :focus) {
@@ -23,6 +25,10 @@
   &::before {
     font-weight: 700;
   }
+}
+
+hr {
+  color: alpha(from var(--white) / 25%);
 }
 
 article {
@@ -49,10 +55,12 @@ h1 {
 
   span {
     font: var(--font-6);
+    letter-spacing: calc(15% * (1 - var(--ns)));
     color: var(--blue-300);
 
     @media (64rem <= width) {
       font: var(--font-5);
+      letter-spacing: 15%;
     }
   }
 }
@@ -60,11 +68,13 @@ h1 {
 h2 {
   font: var(--font-6);
   font-family: "Barlow Condensed";
+  letter-spacing: calc(15% * (1 - var(--ns)));
   text-align: center;
   text-transform: uppercase;
 
   @media (48rem <= width) {
     font: var(--font-5);
+    letter-spacing: 15%;
     text-align: start;
   }
 }
@@ -86,12 +96,14 @@ h3 {
 
 dt {
   font: var(--font-7);
-  font-size: 14px;
+  font-size: 0.875rem;
+  letter-spacing: 0.125rem;
+  color: var(--blue-300);
 }
 
 dd {
   font: var(--font-6);
-  font-size: 28px;
+  font-size: 1.75rem;
 }
 
 [aria-labelledby="home"] {
