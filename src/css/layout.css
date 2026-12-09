@@ -96,13 +96,16 @@ header {
 
 main {
   padding: var(--space-300);
-  max-block-size: 50.625rem;
-  max-inline-size: 90rem;
   inline-size: 100%;
 
   & > [role="tabpanel"] {
     block-size: 100%;
     inline-size: 100%;
+  }
+
+  @media (64rem <= width) {
+    max-block-size: 45rem;
+    max-inline-size: 80rem;
   }
 }
 
