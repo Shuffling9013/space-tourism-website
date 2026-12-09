@@ -10,6 +10,7 @@
 
   p {
     margin-block-end: 1lh;
+    text-wrap: balance;
   }
 
   button {

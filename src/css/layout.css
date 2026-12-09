@@ -1,20 +1,27 @@
 body {
   display: grid;
   grid-template-rows: min-content auto;
+  justify-items: center;
 }
 
 header {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  place-items: center;
+  max-inline-size: 90rem;
+  inline-size: 100%;
 
   picture:has([alt="logo"]) {
-    margin: var(--space-300);
-    inline-size: var(--space-600);
+    inline-size: var(--space-500);
+    margin-inline: var(--space-300);
   }
 
-  button:has([alt="open-menu"], [alt="close-menu"]) {
-    margin: var(--space-300);
+  hr {
+    display: none;
+  }
+
+  [popovertarget] {
+    place-self: end;
+    margin: var(--space-400) var(--space-300);
   }
 
   [popover] {
@@ -36,48 +43,62 @@ header {
   [role="tablist"] {
     --direction: column;
     --counter-init: 0;
-  }
+    margin-block-start: var(--space-600);
+    margin-inline-start: var(--space-400);
 
-  [role="tab"] {
-    padding-inline: var(--space-300) var(--space-1000);
+    [role="tab"] {
+      inline-size: calc(1.5 * var(--space-1600));
+    }
   }
 
   @media (48rem <= width) {
-    [popovertarget] {
-      display: none;
-    }
+    &:not(:has(:popover-open)) {
+      [popovertarget] {
+        display: none;
+      }
 
-    [popover] {
-      display: unset;
-      block-size: auto;
-      position: static;
-    }
+      [popover] {
+        display: block;
+        position: static;
+        padding-inline: calc(var(--space-300) + var(--space-500) * var(--ns));
+        inline-size: 100%;
+      }
 
-    [role="tablist"] {
-      --direction: row;
-      padding-inline: var(--space-600) var(--space-300);
-    }
+      [role="tablist"] {
+        --direction: row;
+        justify-content: end;
+        margin: 0;
+        gap: var(--space-600);
 
-    [role="tab"] {
-      padding: 0;
-      block-size: var(--space-1200);
+        [role="tab"] {
+          block-size: var(--space-1200);
+          inline-size: auto;
+        }
+      }
     }
   }
 
   @media (64rem <= width) {
-    hr {
-      z-index: 1;
-      transform: translateX(var(--space-200));
-      inline-size: 100%;
+    &:not(:has(:popover-open)) {
+      grid-template-columns: auto 0.75fr 1fr;
+      padding-block-start: var(--space-500);
+
+      hr {
+        display: block;
+        place-self: center;
+        z-index: 1;
+        transform: translateX(var(--space-300));
+        inline-size: 100%;
+      }
     }
   }
 }
 
 main {
-  justify-self: center;
   padding: var(--space-300);
-  max-block-size: 45rem;
-  max-inline-size: 80rem;
+  max-block-size: 50.625rem;
+  max-inline-size: 90rem;
+  inline-size: 100%;
 
   & > [role="tabpanel"] {
     block-size: 100%;
@@ -99,5 +120,5 @@ h2 {
 }
 
 p {
-  max-inline-size: 56ch;
+  max-inline-size: 64ch;
 }
