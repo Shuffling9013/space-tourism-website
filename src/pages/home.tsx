@@ -2,8 +2,7 @@ function Home() {
   return (
     <article>
       <h1>
-        <span>So, you want to travel to</span>
-        <strong>space</strong>
+        <span>So, you want to travel to</span> <strong>space</strong>
       </h1>
       <p>
         Let's face it; if you want to go to space, you might as well genuinely

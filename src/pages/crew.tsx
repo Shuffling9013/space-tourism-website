@@ -13,8 +13,7 @@ function Crew() {
         [
           <article>
             <h3>
-              <span>{crew.name}</span>
-              <strong>{crew.role}</strong>
+              <span>{crew.name}</span> <strong>{crew.role}</strong>
             </h3>
             <p>{crew.bio}</p>
           </article>,
