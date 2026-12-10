@@ -7,6 +7,7 @@
 @import "./css/pages/destination.css" layer(destination);
 @import "./css/pages/crew.css" layer(crew);
 @import "./css/pages/technology.css" layer(technology);
+@import "./css/anime.css" layer(anime);
 
 [aria-hidden="true"] {
   display: none;

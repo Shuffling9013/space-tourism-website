@@ -16,7 +16,7 @@ const planets = query("[role='tablist'][aria-label='planets']");
 const crews = query("[role='tablist'][aria-label='crews']");
 const techs = query("[role='tablist'][aria-label='technologies']");
 const explore = query("main button", HTMLButtonElement);
-const destination = query("header button:nth-of-type(2)", HTMLButtonElement);
+const destination = query("#destination", HTMLButtonElement);
 
 initTabList(pages);
 initTabList(planets, { autoselect: true });

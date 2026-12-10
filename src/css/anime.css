@@ -1,0 +1,17 @@
+@media (prefers-reduced-motion: no-preference) {
+  [popover]:popover-open {
+    transition: transform 0.25s;
+
+    @starting-style {
+      transform: translateX(100%);
+    }
+  }
+
+  [role="tabpanel"] {
+    transition: opacity 0.25s;
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}

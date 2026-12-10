@@ -108,7 +108,7 @@ body {
   font-size: var(--font-size);
   font-family: var(--font-family);
   color: var(--white);
-  background: center / cover no-repeat var(--background-image);
+  background: center / cover var(--background-image);
 }
 
 mark {
