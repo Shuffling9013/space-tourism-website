@@ -8,7 +8,6 @@ const query = <T extends typeof HTMLElement>(
   if (ele instanceof Element) {
     return ele as InstanceType<T>;
   }
-  throw Error(`Can't find ${Element.name} by "${query}"`);
 };
 
 const pages = query("[role='tablist'][aria-label='pages']");
@@ -18,8 +17,8 @@ const techs = query("[role='tablist'][aria-label='technologies']");
 const explore = query("main button", HTMLButtonElement);
 const destination = query("#destination", HTMLButtonElement);
 
-initTabList(pages);
-initTabList(planets, { autoselect: true });
-initTabList(crews, { autoselect: true });
-initTabList(techs, { autoselect: true });
-explore.addEventListener("click", () => destination.click());
+if (pages) initTabList(pages);
+if (planets) initTabList(planets, { autoselect: true });
+if (crews) initTabList(crews, { autoselect: true });
+if (techs) initTabList(techs, { autoselect: true });
+explore?.addEventListener("click", () => destination?.click());

@@ -11,7 +11,7 @@
   --font-9: calc(0.9375rem + var(--ns) * 0.1875rem) / 1.8 "Barlow", sans-serif;
 }
 
-[role="tab"] {
+:is([role="tab"], li > a) {
   text-transform: uppercase;
   text-align: start;
   font: var(--font-8);

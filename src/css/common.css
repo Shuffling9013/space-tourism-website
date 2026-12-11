@@ -1,4 +1,4 @@
-[role="tablist"] {
+:is([role="tablist"], menu) {
   --direction: row;
   --counter-init: false;
   --counter-only: false;
@@ -10,14 +10,14 @@
   container-type: normal;
   counter-reset: tab calc(var(--counter-init) - 1);
 
-  [role="tab"] {
+  :is([role="tab"], a) {
     --offset: 0 calc(-1 * var(--space-25));
 
     &:is(:focus, :hover) {
       box-shadow: inset var(--offset) alpha(from var(--white) / 50%);
     }
 
-    &[aria-selected="true"] {
+    &:is([aria-selected="true"], [aria-current="true"]) {
       box-shadow: inset var(--offset) var(--white);
     }
 

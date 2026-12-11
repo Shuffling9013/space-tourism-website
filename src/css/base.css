@@ -66,7 +66,7 @@
     --background-image: url("../../assets/home/background-home-desktop.jpg");
   }
 
-  &:has(#destination[aria-selected="true"]) {
+  &:has(#destination:is([aria-selected="true"], [aria-current="true"])) {
     --background-image: url("../../assets/destination/background-destination-mobile.jpg");
 
     @media (48rem <= width) {
@@ -78,7 +78,7 @@
     }
   }
 
-  &:has(#crew[aria-selected="true"]) {
+  &:has(#crew:is([aria-selected="true"], [aria-current="true"])) {
     --background-image: url("../../assets/crew/background-crew-mobile.jpg");
 
     @media (48rem <= width) {
@@ -90,7 +90,7 @@
     }
   }
 
-  &:has(#technology[aria-selected="true"]) {
+  &:has(#technology:is([aria-selected="true"], [aria-current="true"])) {
     --background-image: url("../../assets/technology/background-technology-mobile.jpg");
 
     @media (48rem <= width) {
@@ -118,4 +118,18 @@ mark {
 
 strong {
   display: block;
+}
+
+li {
+  list-style: none;
+  text-align: start;
+
+  a {
+    display: block;
+    block-size: 100%;
+    inline-size: 100%;
+    place-content: center;
+    color: unset;
+    text-decoration: unset;
+  }
 }

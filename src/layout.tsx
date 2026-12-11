@@ -1,19 +1,7 @@
-import { useId } from "hono/jsx";
+import { type Child, type PropsWithChildren, useId } from "hono/jsx";
 
-import { useTabs } from "./feats/tabs.tsx";
-import Crew from "./pages/crew.tsx";
-import Destination from "./pages/destination.tsx";
-import Home from "./pages/home.tsx";
-import Technology from "./pages/technology.tsx";
-
-function App() {
+function Layout(props: PropsWithChildren<{ popover: Child }>) {
   const id = useId();
-  const pages = useTabs("pages", {
-    home: [<Home />],
-    destination: [<Destination />],
-    crew: [<Crew />],
-    technology: [<Technology />],
-  });
 
   return (
     <>
@@ -28,7 +16,7 @@ function App() {
               <img src="/assets/shared/icon-close.svg" alt="close-menu" />
             </picture>
           </button>
-          {pages.tablist}
+          {props.popover}
         </nav>
         <button type="button" popovertarget={id}>
           <picture>
@@ -36,9 +24,9 @@ function App() {
           </picture>
         </button>
       </header>
-      <main>{pages.panels}</main>
+      <main>{props.children}</main>
     </>
   );
 }
 
-export default App;
+export default Layout;

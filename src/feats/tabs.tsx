@@ -5,7 +5,7 @@ function useTabs(name: string, table: Record<string, JSX.Element[]>) {
   const routes = Object.entries(table);
 
   const tablist = (
-    <div ref={initTabList} role="tablist" aria-label={name}>
+    <div role="tablist" aria-label={name}>
       {routes.map(([id, elements]) => (
         <button
           id={normalize(id)}
