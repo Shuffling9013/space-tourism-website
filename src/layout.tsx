@@ -7,20 +7,20 @@ function Layout(props: PropsWithChildren<{ popover: Child }>) {
     <>
       <header>
         <picture>
-          <img src="/assets/shared/logo.svg" alt="logo" />
+          <img src="./assets/shared/logo.svg" alt="logo" />
         </picture>
         <hr />
         <nav id={id} popover="auto">
           <button type="button" popovertarget={id} popovertargetaction="hide">
             <picture>
-              <img src="/assets/shared/icon-close.svg" alt="close-menu" />
+              <img src="./assets/shared/icon-close.svg" alt="close-menu" />
             </picture>
           </button>
           {props.popover}
         </nav>
         <button type="button" popovertarget={id}>
           <picture>
-            <img src="/assets/shared/icon-hamburger.svg" alt="open-menu" />
+            <img src="./assets/shared/icon-hamburger.svg" alt="open-menu" />
           </picture>
         </button>
       </header>

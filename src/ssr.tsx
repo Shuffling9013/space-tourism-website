@@ -15,9 +15,9 @@ const Document = (props: PropsWithChildren) => (
     <head>
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <link rel="icon" href="/assets/favicon-32x32.png" />
-      <link rel="stylesheet" href="/src/index.css" />
-      <script type="module" src="/src/index.js"></script>
+      <link rel="icon" href="./assets/favicon-32x32.png" />
+      <link rel="stylesheet" href="./src/index.css" />
+      <script type="module" src="./src/index.js"></script>
     </head>
     <body>{props.children}</body>
   </html>
@@ -53,7 +53,7 @@ const Page = (props: { name: string }) => {
     <menu>
       {[...pages.keys()].map((name) => (
         <li>
-          <a id={name} href={`/${name}`} aria-current={name === props.name}>
+          <a id={name} href={`./${name}`} aria-current={name === props.name}>
             {name}
           </a>
         </li>
