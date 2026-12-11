@@ -21,4 +21,11 @@ if (pages) initTabList(pages);
 if (planets) initTabList(planets, { autoselect: true });
 if (crews) initTabList(crews, { autoselect: true });
 if (techs) initTabList(techs, { autoselect: true });
-explore?.addEventListener("click", () => destination?.click());
+
+explore?.addEventListener("click", () => {
+  if (destination) {
+    destination.click();
+  } else {
+    navigation.navigate("/destination");
+  }
+});
