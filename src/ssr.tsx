@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import type { PropsWithChildren } from "hono/jsx";
 import { jsxRenderer } from "hono/jsx-renderer";
+import { ssgParams } from "hono/ssg";
 
 import { useTabs } from "./feats/tabs.tsx";
 import Layout from "./layout.tsx";
@@ -72,6 +73,12 @@ const ssr = new Hono();
 
 ssr.use(jsxRenderer(Document));
 ssr.get("/", (c) => c.render(<App />));
-ssr.get("/:page", (c) => c.render(<Page name={c.req.param("page")} />));
+ssr.get(
+  "/:page",
+  ssgParams(() =>
+    ["home", "destination", "crew", "technology"].map((page) => ({ page })),
+  ),
+  (c) => c.render(<Page name={c.req.param("page")} />),
+);
 
 export default ssr;

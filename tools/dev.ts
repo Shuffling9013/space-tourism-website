@@ -35,7 +35,7 @@ const ssrPlugin = (): esbuild.Plugin => {
     app.use(hmr({ root: buildDir }));
     app.route("/", ssr.default);
 
-    server = serve(app);
+    server = serve({ fetch: app.fetch, hostname: "0.0.0.0" });
   };
 
   return {
